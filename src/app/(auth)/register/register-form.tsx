@@ -19,7 +19,7 @@ export function RegisterForm() {
 
   const handleGoogleSignUp = async () => {
     setIsLoading(true);
-    await signIn("google", { callbackUrl: "/onboarding" });
+    await signIn("google", { callbackUrl: "/checkout" });
   };
 
   const handleEmailSignUp = async (e: React.FormEvent) => {
@@ -36,15 +36,15 @@ export function RegisterForm() {
       const data = await res.json();
 
       if (res.ok) {
-        toast.success("Account created! Signing you in...");
-        // Auto sign in after registration
+        toast.success("Account created!");
+        // Auto sign in, then redirect to card checkout for trial
         const result = await signIn("credentials", {
           email,
           password,
           redirect: false,
         });
         if (result?.ok) {
-          window.location.href = "/onboarding";
+          window.location.href = "/checkout";
         }
       } else {
         toast.error(data.error || "Registration failed. Please try again.");
