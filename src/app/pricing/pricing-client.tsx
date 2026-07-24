@@ -45,6 +45,8 @@ export function PricingClient({ country }: { country: string | null }) {
   const openCheckout = (priceId: string, planName: string) => {
     if (!paddle) return;
     setCheckoutPlan(planName);
+    // Prevent double scrollbar when overlay opens
+    document.body.style.overflow = "hidden";
     paddle.Checkout.open({
       items: [{ priceId, quantity: 1 }],
       settings: {
@@ -55,6 +57,13 @@ export function PricingClient({ country }: { country: string | null }) {
       },
       ...(country ? { address: { countryCode: country as any } } : {}),
     });
+    // Restore scroll when checkout closes
+    const checkClosed = setInterval(() => {
+      if (!document.querySelector('[data-paddle-checkout]')) {
+        document.body.style.overflow = "";
+        clearInterval(checkClosed);
+      }
+    }, 500);
     setCheckoutPlan(null);
   };
 

@@ -75,10 +75,17 @@ export default function SettingsPage() {
       : process.env.NEXT_PUBLIC_PADDLE_YEARLY_PRICE_ID;
 
     if (paddle && priceId) {
+      document.body.style.overflow = "hidden";
       paddle.Checkout.open({
         items: [{ priceId, quantity: 1 }],
         settings: { displayMode: "overlay", variant: "one-page" },
       });
+      const checkClosed = setInterval(() => {
+        if (!document.querySelector('[data-paddle-checkout]')) {
+          document.body.style.overflow = "";
+          clearInterval(checkClosed);
+        }
+      }, 500);
       return;
     }
 
