@@ -1,13 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { ArrowRight, ArrowLeft, Building2, Upload, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowLeft, Upload, CheckCircle2, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 
 const steps = [
   { id: 1, title: "Your Organization", description: "Basic information about your nonprofit" },
@@ -19,6 +20,43 @@ export default function OnboardingPage() {
   const router = useRouter();
   const [step, setStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [uploaded, setUploaded] = useState(0);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      const reader = new FileReader();
+      const content = await new Promise<string>((resolve) => {
+        reader.onload = (ev) => resolve(ev.target?.result as string || "");
+        if (file.name.endsWith(".pdf")) {
+          resolve(`[PDF: ${file.name}]`);
+        } else {
+          reader.readAsText(file);
+        }
+      });
+      const res = await fetch("/api/documents", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: file.name,
+          type: "other",
+          fileUrl: `documents://${file.name}`,
+          content: content.slice(0, 50000),
+        }),
+      });
+      if (res.ok) {
+        setUploaded((u) => u + 1);
+        toast.success("Document uploaded");
+      } else {
+        toast.error("Upload failed. Try again.");
+      }
+    } catch { toast.error("Upload failed."); }
+    finally { setUploading(false); if (fileRef.current) fileRef.current.value = ""; }
+  };
 
   const [form, setForm] = useState({
     orgName: "",
@@ -190,18 +228,36 @@ export default function OnboardingPage() {
 
             {step === 3 && (
               <div className="space-y-4">
-                <div className="rounded-lg border-2 border-dashed p-8 text-center">
+                <div
+                  className="rounded-lg border-2 border-dashed p-8 text-center cursor-pointer hover:border-primary/50 transition-colors"
+                  onClick={() => fileRef.current?.click()}
+                >
                   <Upload className="mx-auto mb-3 h-8 w-8 text-zinc-300" />
                   <p className="text-sm font-medium">
-                    Drag and drop your documents here
+                    {uploading ? "Uploading..." : "Click to upload documents"}
                   </p>
                   <p className="mt-1 text-xs text-zinc-500">
-                    501(c)(3) letter, 990 tax form, past proposals, board list
+                    501(c)(3) letter, 990 tax form, past proposals, board list (.txt, .pdf, .csv)
                   </p>
-                  <Button variant="outline" size="sm" className="mt-4">
-                    Browse Files
+                  <input
+                    ref={fileRef}
+                    type="file"
+                    accept=".txt,.csv,.md,.json,.pdf"
+                    className="hidden"
+                    onChange={handleFileUpload}
+                    disabled={uploading}
+                  />
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="mt-4"
+                    disabled={uploading}
+                    onClick={(e) => { e.stopPropagation(); fileRef.current?.click(); }}
+                  >
+                    {uploading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Uploading...</> : "Browse Files"}
                   </Button>
                 </div>
+                {uploaded > 0 && <p className="text-center text-sm text-emerald-600">{uploaded} document{uploaded > 1 ? "s" : ""} uploaded</p>}
                 <p className="text-center text-sm text-zinc-400">
                   You can skip this and upload documents later.
                 </p>
