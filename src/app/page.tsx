@@ -260,6 +260,7 @@ export default async function LandingPage() {
               <Link href="/blog" className="hover:text-foreground transition-colors">Blog</Link>
               <Link href="/docs" className="hover:text-foreground transition-colors">Docs</Link>
               <Link href="/compare" className="hover:text-foreground transition-colors">vs GrantCopilot</Link>
+              <Link href="/refund" className="hover:text-foreground transition-colors">Refund</Link>
               <Link href="/privacy" className="hover:text-foreground transition-colors">Privacy</Link>
               <Link href="/terms" className="hover:text-foreground transition-colors">Terms</Link>
             </div>

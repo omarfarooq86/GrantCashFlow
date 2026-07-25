@@ -18,6 +18,7 @@ export function middleware(request: NextRequest) {
     pathname.startsWith("/blog") ||
     pathname.startsWith("/pricing") ||
     pathname.startsWith("/welcome") ||
+    pathname.startsWith("/refund") ||
     pathname.startsWith("/compare") ||
     pathname.startsWith("/docs") ||
     pathname.startsWith("/score") ||
