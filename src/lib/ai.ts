@@ -1,24 +1,24 @@
 import OpenAI from "openai";
 
-// DeepSeek API is OpenAI-compatible — we use the standard OpenAI SDK
-export const deepseek = new OpenAI({
-  baseURL: "https://api.deepseek.com/v1",
-  apiKey: process.env.DEEPSEEK_API_KEY!,
-});
+// Use OmniRoute gateway if available (local), otherwise direct DeepSeek
+const baseURL = process.env.OMNIROUTE_URL
+  ? `${process.env.OMNIROUTE_URL}/v1`
+  : "https://api.deepseek.com/v1";
 
-// Model configuration for different tasks
+const apiKey = process.env.OMNIROUTE_URL
+  ? "omniroute" // OmniRoute doesn't need a real key from the client
+  : process.env.DEEPSEEK_API_KEY!;
+
+export const deepseek = new OpenAI({ baseURL, apiKey });
+
+// Model names — OmniRoute auto-routes to the best provider
 export const AI_MODELS = {
-  draft: "deepseek-v4-pro",    // DeepSeek-V3 — fast, cheap, high quality
-  final: "deepseek-v4-pro",    // Same model, different prompt for polish
-  classify: "deepseek-v4-pro", // Grant matching and categorization
+  draft: "deepseek-v4-pro",
+  final: "deepseek-v4-pro",
+  classify: "deepseek-v4-flash",
 } as const;
 
-// Token limits
 export const AI_LIMITS = {
   maxOutputTokens: 8192,
   temperature: 0.7,
 } as const;
-
-// Pricing reference (July 2026):
-// DeepSeek-V3: ~$0.27/M input, ~$1.10/M output tokens
-// A full grant proposal costs roughly $0.01–0.03

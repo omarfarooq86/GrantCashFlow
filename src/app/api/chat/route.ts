@@ -1,11 +1,6 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
-import OpenAI from "openai";
-
-const deepseek = new OpenAI({
-  baseURL: "https://api.deepseek.com/v1",
-  apiKey: process.env.DEEPSEEK_API_KEY!,
-});
+import { deepseek, AI_MODELS } from "@/lib/ai";
 import { rateLimit } from "@/lib/rate-limit";
 
 // Comprehensive system prompt with full website knowledge
@@ -89,7 +84,7 @@ export async function POST(request: Request) {
     }
 
     const response = await deepseek.chat.completions.create({
-      model: "deepseek-v4-flash",
+      model: AI_MODELS.classify,
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         { role: "user", content: message },
