@@ -9,7 +9,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const session = await auth();
   if (!session?.user) redirect("/login");
 
-  // Check trial status
   const org = await prisma.organization.findFirst({
     where: { users: { some: { id: session.user.id } } },
     include: { subscription: true },
@@ -22,12 +21,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
     new Date(sub.trialEndsAt) < new Date();
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-screen bg-[#f8f7fc]">
       <DashboardNav />
       <div className="flex flex-1 flex-col lg:pl-64">
         <DashboardHeader user={session.user} />
         {isExpired && <TrialBanner />}
-        <main className="flex-1 p-6 lg:p-8">{children}</main>
+        <main className="flex-1 p-6 lg:p-8 bg-gradient-to-b from-[#f8f7fc] to-white">{children}</main>
       </div>
     </div>
   );

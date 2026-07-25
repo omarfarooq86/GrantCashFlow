@@ -43,25 +43,25 @@ export default async function DashboardPage() {
       title: "Active Proposals",
       value: proposals.length,
       icon: FileText,
-      color: "text-blue-600 bg-blue-50 dark:bg-blue-950",
+      color: "text-blue-600 bg-gradient-to-br from-blue-50 to-indigo-50",
     },
     {
       title: "Saved Grants",
       value: savedGrants,
       icon: Search,
-      color: "text-green-600 bg-green-50 dark:bg-green-950",
+      color: "text-emerald-600 bg-gradient-to-br from-emerald-50 to-green-50",
     },
     {
       title: "Upcoming Deadlines",
       value: upcomingDeadlines.length,
       icon: Calendar,
-      color: "text-amber-600 bg-amber-50 dark:bg-amber-950",
+      color: "text-amber-600 bg-gradient-to-br from-amber-50 to-orange-50",
     },
     {
       title: "Success Rate",
       value: "—",
       icon: TrendingUp,
-      color: "text-purple-600 bg-purple-50 dark:bg-purple-950",
+      color: "text-purple-600 bg-gradient-to-br from-purple-50 to-violet-50",
     },
   ];
 
