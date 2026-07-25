@@ -60,6 +60,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const dbUser = await prisma.user.findUnique({ where: { id: user.id }, select: { role: true } });
         token.role = dbUser?.role || "member";
       }
+      // Verify user still exists on every token refresh
+      if (token.sub) {
+        const exists = await prisma.user.findUnique({ where: { id: token.sub }, select: { id: true } });
+        if (!exists) return {} as any; // Invalidate token for deleted users
+      }
       return token;
     },
   },
