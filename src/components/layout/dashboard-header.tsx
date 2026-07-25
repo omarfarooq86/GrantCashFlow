@@ -1,19 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { signOut } from "next-auth/react";
 import Link from "next/link";
-import { Menu, Bell, X } from "lucide-react";
+import { Menu, Bell, X, Settings, CreditCard, LogOut } from "lucide-react";
 
 interface DashboardHeaderProps {
   user: {
@@ -25,14 +17,22 @@ interface DashboardHeaderProps {
 
 export function DashboardHeader({ user }: DashboardHeaderProps) {
   const [showNotifications, setShowNotifications] = useState(false);
+  const [showUserMenu, setShowUserMenu] = useState(false);
+  const userMenuRef = useRef<HTMLDivElement>(null);
+
+  // Close dropdowns when clicking outside
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) {
+        setShowUserMenu(false);
+      }
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, []);
 
   const initials = user.name
-    ? user.name
-        .split(" ")
-        .map((n) => n[0])
-        .join("")
-        .toUpperCase()
-        .slice(0, 2)
+    ? user.name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
     : user.email?.[0]?.toUpperCase() || "U";
 
   const notifications = [
@@ -46,17 +46,11 @@ export function DashboardHeader({ user }: DashboardHeaderProps) {
       <Button variant="ghost" size="icon" className="lg:hidden text-foreground/60">
         <Menu className="h-5 w-5" />
       </Button>
-
       <div className="flex-1" />
 
       {/* Notification Bell */}
       <div className="relative">
-        <Button
-          variant="ghost"
-          size="icon"
-          className="relative text-foreground/60 hover:text-foreground"
-          onClick={() => setShowNotifications(!showNotifications)}
-        >
+        <Button variant="ghost" size="icon" className="relative text-foreground/60 hover:text-foreground" onClick={() => { setShowNotifications(!showNotifications); setShowUserMenu(false); }}>
           <Bell className="h-5 w-5" />
           {notifications.some((n) => n.unread) && (
             <span className="absolute top-2 right-2 flex h-2.5 w-2.5">
@@ -65,93 +59,63 @@ export function DashboardHeader({ user }: DashboardHeaderProps) {
             </span>
           )}
         </Button>
-
-        {/* Notifications dropdown */}
         {showNotifications && (
-          <div className="absolute right-0 top-12 w-80 rounded-2xl border border-purple-200/20 bg-white shadow-2xl shadow-primary/5 p-2 z-50">
+          <div className="absolute right-0 top-12 w-80 rounded-2xl border border-purple-200/20 bg-white shadow-2xl p-2 z-50">
             <div className="flex items-center justify-between px-3 py-2">
               <h4 className="text-sm font-semibold">Notifications</h4>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-6 w-6"
-                onClick={() => setShowNotifications(false)}
-              >
-                <X className="h-3.5 w-3.5" />
-              </Button>
+              <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => setShowNotifications(false)}><X className="h-3.5 w-3.5" /></Button>
             </div>
             <div className="space-y-0.5">
               {notifications.map((n) => (
-                <div
-                  key={n.id}
-                  className={`rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-violet-50 ${
-                    n.unread ? "bg-violet-50/60" : ""
-                  } ${n.href ? "cursor-pointer" : ""}`}
-                  onClick={() => {
-                    if (n.href) {
-                      setShowNotifications(false);
-                      window.location.href = n.href;
-                    }
-                  }}
-                >
+                <div key={n.id} className={`rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-violet-50 ${n.unread ? "bg-violet-50/60" : ""} ${n.href ? "cursor-pointer" : ""}`} onClick={() => { if (n.href) { setShowNotifications(false); window.location.href = n.href; } }}>
                   <div className="flex items-start gap-2">
-                    {n.unread && (
-                      <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-violet-500" />
-                    )}
-                    <div>
-                      <p className={`${n.href ? "hover:text-primary transition-colors" : ""} text-foreground/80`}>{n.text}</p>
-                      <p className="text-xs text-foreground/30 mt-0.5">{n.time}</p>
-                    </div>
+                    {n.unread && <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-violet-500" />}
+                    <div><p className="text-foreground/80">{n.text}</p><p className="text-xs text-foreground/30 mt-0.5">{n.time}</p></div>
                   </div>
                 </div>
               ))}
             </div>
-            {notifications.length === 0 && (
-              <p className="px-3 py-8 text-center text-sm text-foreground/30">
-                No notifications yet
-              </p>
-            )}
           </div>
         )}
       </div>
 
       {/* User Menu */}
-      <DropdownMenu>
-        <DropdownMenuTrigger>
-          <Avatar className="h-9 w-9 cursor-pointer ring-2 ring-primary/10 transition-all hover:ring-primary/30">
+      <div className="relative" ref={userMenuRef}>
+        <button
+          className="cursor-pointer"
+          onClick={() => { setShowUserMenu(!showUserMenu); setShowNotifications(false); }}
+        >
+          <Avatar className="h-9 w-9 ring-2 ring-primary/10 transition-all hover:ring-primary/30">
             <AvatarImage src={user.image || undefined} alt={user.name || ""} />
-            <AvatarFallback className="bg-primary/10 text-primary text-sm font-medium">
-              {initials}
-            </AvatarFallback>
+            <AvatarFallback className="bg-primary/10 text-primary text-sm font-medium">{initials}</AvatarFallback>
           </Avatar>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent className="w-56 mt-2" align="end">
-          <DropdownMenuLabel>
-            <div className="flex flex-col">
-              <span className="font-medium">{user.name}</span>
-              <span className="text-xs text-foreground/40">{user.email}</span>
+        </button>
+
+        {showUserMenu && (
+          <div className="absolute right-0 top-12 w-56 rounded-2xl border border-purple-200/20 bg-white shadow-2xl py-2 z-50">
+            <div className="px-4 py-2 border-b border-purple-200/10">
+              <p className="font-medium text-sm">{user.name}</p>
+              <p className="text-xs text-foreground/40">{user.email}</p>
             </div>
-          </DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem>
-            <Link href="/dashboard/settings" className="w-full">
-              Settings
-            </Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem>
-            <Link href="/dashboard/settings" className="w-full">
-              Billing
-            </Link>
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem
-            className="text-red-500 focus:text-red-600"
-            onClick={() => signOut({ callbackUrl: "/" })}
-          >
-            Sign Out
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+            <div className="py-1">
+              <Link href="/dashboard/settings" className="flex items-center gap-3 px-4 py-2.5 text-sm text-foreground/70 hover:bg-violet-50 transition-colors" onClick={() => setShowUserMenu(false)}>
+                <Settings className="h-4 w-4" /> Settings
+              </Link>
+              <Link href="/dashboard/settings" className="flex items-center gap-3 px-4 py-2.5 text-sm text-foreground/70 hover:bg-violet-50 transition-colors" onClick={() => setShowUserMenu(false)}>
+                <CreditCard className="h-4 w-4" /> Billing
+              </Link>
+            </div>
+            <div className="border-t border-purple-200/10 py-1">
+              <button
+                className="flex w-full items-center gap-3 px-4 py-2.5 text-sm text-red-500 hover:bg-red-50 transition-colors"
+                onClick={() => signOut({ callbackUrl: "/" })}
+              >
+                <LogOut className="h-4 w-4" /> Sign Out
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
     </header>
   );
 }
