@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { DashboardNav } from "@/components/layout/dashboard-nav";
 import { DashboardHeader } from "@/components/layout/dashboard-header";
 import { TrialBanner } from "@/components/layout/trial-banner";
+import { Chatbot } from "@/components/chat/chatbot";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const session = await auth();
@@ -27,6 +28,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         <DashboardHeader user={session.user} />
         {isExpired && <TrialBanner />}
         <main className="flex-1 p-6 lg:p-8 bg-gradient-to-b from-[#f8f7fc] to-white">{children}</main>
+        <Chatbot />
       </div>
     </div>
   );

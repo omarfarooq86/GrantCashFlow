@@ -30,6 +30,7 @@ export const metadata: Metadata = {
   description:
     "Find grants, draft proposals with AI, and manage your pipeline — built for small nonprofits.",
   keywords: ["grant writing", "AI grant writer", "nonprofit grants", "grant management"],
+  icons: { icon: "/favicon.svg" },
   openGraph: {
     title: "GrantCashFlow — AI-Powered Grant Writing",
     description: "Find grants, draft proposals with AI, and manage your grant pipeline.",
