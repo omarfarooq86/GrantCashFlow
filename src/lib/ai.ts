@@ -8,9 +8,9 @@ export const deepseek = new OpenAI({
 
 // Model configuration for different tasks
 export const AI_MODELS = {
-  draft: "deepseek-chat",    // DeepSeek-V3 — fast, cheap, high quality
-  final: "deepseek-chat",    // Same model, different prompt for polish
-  classify: "deepseek-chat", // Grant matching and categorization
+  draft: "deepseek-v4-pro",    // DeepSeek-V3 — fast, cheap, high quality
+  final: "deepseek-v4-pro",    // Same model, different prompt for polish
+  classify: "deepseek-v4-pro", // Grant matching and categorization
 } as const;
 
 // Token limits

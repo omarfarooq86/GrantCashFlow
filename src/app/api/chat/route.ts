@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
-import { deepseek, AI_MODELS } from "@/lib/ai";
+import OpenAI from "openai";
+
+const deepseek = new OpenAI({
+  baseURL: "https://api.deepseek.com/v1",
+  apiKey: process.env.DEEPSEEK_API_KEY!,
+});
 import { rateLimit } from "@/lib/rate-limit";
 
 // System prompt — only answers grant/GrantCashFlow related questions
@@ -51,7 +56,7 @@ export async function POST(request: Request) {
     }
 
     const response = await deepseek.chat.completions.create({
-      model: AI_MODELS.classify,
+      model: "deepseek-v4-flash",
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         { role: "user", content: message },

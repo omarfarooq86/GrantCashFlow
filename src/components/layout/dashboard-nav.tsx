@@ -50,7 +50,7 @@ export function DashboardNav() {
         </Link>
         <Button
           variant="ghost" size="icon"
-          className="absolute -right-3 top-4 hidden lg:flex h-6 w-6 text-white/30 hover:text-white hover:bg-white/10 rounded-full border border-white/10 bg-[#1a1540] shadow-md"
+          className="absolute -right-3 top-4 hidden lg:flex h-6 w-6 text-white/50 hover:text-white hover:bg-white/20 rounded-full border border-white/20 bg-[#1a1540] shadow-md"
           onClick={() => setCollapsed(!collapsed)}
         >
           <ChevronLeft className={cn("h-3.5 w-3.5 transition-transform duration-300", collapsed && "rotate-180")} />
