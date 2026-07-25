@@ -135,27 +135,6 @@ export default function SettingsPage() {
         <p className="text-sm text-foreground/50">Manage your organization profile and subscription.</p>
       </div>
 
-      {/* Trial Banner */}
-      {isTrialing && !isExpired && (
-        <Card className="border-amber-200/50 bg-amber-50/30">
-          <CardContent className="py-4">
-            <p className="text-sm font-medium text-amber-800">
-              ⏳ Trial active — {daysLeft} day{daysLeft !== 1 ? "s" : ""} remaining.
-              <span className="ml-2 font-normal">Upgrade to keep full access after your trial ends.</span>
-            </p>
-          </CardContent>
-        </Card>
-      )}
-      {isExpired && (
-        <Card className="border-red-200/50 bg-red-50/30">
-          <CardContent className="py-4">
-            <p className="text-sm font-medium text-red-700">
-              ⚠️ Your trial has expired. Upgrade to a paid plan to continue using all features.
-            </p>
-          </CardContent>
-        </Card>
-      )}
-
       {/* Organization Profile */}
       <Card>
         <CardHeader>
