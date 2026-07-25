@@ -1,46 +1,38 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { usePaddle } from "@/components/providers/paddle-provider";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Sparkles, Loader2, ArrowRight, Shield, CreditCard } from "lucide-react";
+import { Loader2, Shield, CreditCard } from "lucide-react";
 import { usePaddle } from "@/components/providers/paddle-provider";
 
 export default function CheckoutPage() {
   const paddle = usePaddle();
-  const router = useRouter();
   const [opening, setOpening] = useState(false);
-
   const priceId = process.env.NEXT_PUBLIC_PADDLE_MONTHLY_PRICE_ID;
 
-  const openCheckout = () => {
-    if (!paddle || !priceId) return;
-    setOpening(true);
-    document.body.style.overflow = "hidden";
-    paddle.Checkout.open({
-      items: [{ priceId, quantity: 1 }],
-      settings: {
-        displayMode: "overlay",
-        variant: "one-page",
-        allowLogout: false,
-        successUrl: `${window.location.origin}/onboarding`,
-      },
-    });
-    const checkClosed = setInterval(() => {
-      if (!document.querySelector("[data-paddle-checkout]")) {
-        document.body.style.overflow = "";
-        clearInterval(checkClosed);
-        setOpening(false);
-      }
-    }, 500);
-  };
-
   useEffect(() => {
-    if (paddle) openCheckout();
-  }, [paddle]);
+    if (paddle) {
+      setOpening(true);
+      document.body.style.overflow = "hidden";
+      paddle.Checkout.open({
+        items: [{ priceId: priceId!, quantity: 1 }],
+        settings: {
+          displayMode: "overlay",
+          variant: "one-page",
+          allowLogout: false,
+          successUrl: `${window.location.origin}/onboarding`,
+        },
+      });
+      const checkClosed = setInterval(() => {
+        if (!document.querySelector("[data-paddle-checkout]")) {
+          document.body.style.overflow = "";
+          clearInterval(checkClosed);
+          setOpening(false);
+        }
+      }, 500);
+    }
+  }, [paddle, priceId]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#faf8f4] px-4">
@@ -49,13 +41,15 @@ export default function CheckoutPage() {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
             <CreditCard className="h-7 w-7 text-primary" />
           </div>
-          <h1 className="font-heading text-2xl font-bold tracking-tight">Start Your 14-Day Free Trial</h1>
+          <h1 className="font-heading text-2xl font-bold tracking-tight">
+            Start Your 14-Day Free Trial
+          </h1>
           <p className="mt-2 text-sm text-foreground/70">
             Enter your card details to activate your trial. You won&apos;t be charged until the trial ends.
           </p>
         </div>
 
-        <Card className="border-violet-200/30 shadow-xl mb-4">
+        <Card className="border-violet-200/30 shadow-xl">
           <CardContent className="pt-6 text-center space-y-3">
             <div className="flex items-center justify-center gap-2 text-sm text-emerald-700 bg-emerald-50 rounded-xl py-2 px-4">
               <Shield className="h-4 w-4" />
@@ -67,7 +61,19 @@ export default function CheckoutPage() {
             <Button
               size="lg"
               className="w-full h-12 shadow-lg shadow-primary/20"
-              onClick={openCheckout}
+              onClick={() => {
+                if (!paddle || !priceId) return;
+                document.body.style.overflow = "hidden";
+                paddle.Checkout.open({
+                  items: [{ priceId, quantity: 1 }],
+                  settings: {
+                    displayMode: "overlay",
+                    variant: "one-page",
+                    allowLogout: false,
+                    successUrl: `${window.location.origin}/onboarding`,
+                  },
+                });
+              }}
               disabled={!paddle || opening}
             >
               {opening ? (
@@ -78,7 +84,6 @@ export default function CheckoutPage() {
             </Button>
           </CardContent>
         </Card>
-
       </div>
     </div>
   );
