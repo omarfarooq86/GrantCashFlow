@@ -161,6 +161,16 @@ export function Chatbot() {
               <Send className="h-4 w-4" />
             </Button>
           </div>
+          {/* Support Ticket button always visible */}
+          <div className="border-t border-violet-100 px-4 py-2">
+            <button
+              onClick={() => setShowTicket(!showTicket)}
+              className="flex w-full items-center justify-center gap-2 rounded-lg py-2 text-xs font-medium text-foreground/50 hover:text-primary hover:bg-violet-50 transition-colors cursor-pointer"
+            >
+              <Ticket className="h-3.5 w-3.5" />
+              {showTicket ? "Back to Chat" : "Talk to a Human — Open Support Ticket"}
+            </button>
+          </div>
         </>
       )}
     </div>
