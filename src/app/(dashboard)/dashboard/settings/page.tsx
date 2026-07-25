@@ -122,6 +122,9 @@ export default function SettingsPage() {
   const isTrialing = org?.subscription?.status === "trialing";
   const isExpired = isTrialing && daysLeft <= 0;
   const currentPlan = org?.subscription?.planTier || "free";
+  const subStatus = org?.subscription?.status || "active";
+  const hasPaidPlan = (currentPlan === "monthly" || currentPlan === "yearly") && (subStatus === "active" || subStatus === "trialing");
+  const isOnTrial = subStatus === "trialing" && currentPlan !== "free";
 
   if (isLoading) return <div className="space-y-4"><Skeleton className="h-8 w-48" /><Skeleton className="h-64 w-full rounded-xl" /></div>;
 
@@ -181,38 +184,48 @@ export default function SettingsPage() {
         </CardHeader>
         <CardContent>
           <div className="mb-4 flex items-center gap-3">
-            <Badge variant="default" className="text-sm px-3 py-1">{currentPlan === "free" ? "Free Trial" : currentPlan.charAt(0).toUpperCase() + currentPlan.slice(1)}</Badge>
+            <Badge variant="default" className="text-sm px-3 py-1">
+              {currentPlan === "free" ? "Free Tier" : isOnTrial ? `${currentPlan.charAt(0).toUpperCase() + currentPlan.slice(1)} (Trial)` : currentPlan.charAt(0).toUpperCase() + currentPlan.slice(1)}
+            </Badge>
             {isTrialing && trialEnds && <span className="text-sm text-foreground/50">Ends {trialEnds.toLocaleDateString()}</span>}
-            {currentPlan !== "free" && (
+            {hasPaidPlan && (
               <Button variant="ghost" size="sm" className="ml-auto" onClick={handlePortal}>
                 Manage Billing →
               </Button>
             )}
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Card className={currentPlan === "monthly" ? "border-2 border-primary" : ""}>
-              <CardContent className="pt-6 text-center">
-                <h3 className="font-heading text-lg font-semibold">Monthly</h3>
-                <p className="mt-1 text-sm text-foreground/50">Flexible, cancel anytime</p>
-                <p className="text-3xl font-bold mt-2">$18<span className="text-sm font-normal text-foreground/40">/mo</span></p>
-                <Button className="mt-4 w-full" variant={currentPlan === "monthly" ? "default" : "outline"} disabled={currentPlan === "monthly"} onClick={() => handleUpgrade("monthly")}>
-                  {currentPlan === "monthly" ? "Current Plan" : "Upgrade"}
-                </Button>
-              </CardContent>
-            </Card>
-            <Card className={currentPlan === "yearly" ? "border-2 border-primary ring-1 ring-primary/20 bg-primary/5" : ""}>
-              <CardContent className="pt-6 text-center">
-                {currentPlan !== "yearly" && <Badge className="mb-2 bg-primary text-primary-foreground">Best Value</Badge>}
-                <h3 className="font-heading text-lg font-semibold">Yearly</h3>
-                <p className="mt-1 text-sm text-foreground/50">$144 billed annually</p>
-                <p className="text-3xl font-bold mt-2">$12<span className="text-sm font-normal text-foreground/40">/mo</span></p>
-                <p className="text-sm font-medium text-emerald-600 mt-1">Save 33%</p>
-                <Button className="mt-4 w-full" variant={currentPlan === "yearly" ? "default" : "outline"} disabled={currentPlan === "yearly"} onClick={() => handleUpgrade("yearly")}>
-                  {currentPlan === "yearly" ? "Current Plan" : "Upgrade"}
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
+          {!hasPaidPlan ? (
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Card>
+                <CardContent className="pt-6 text-center">
+                  <h3 className="font-heading text-lg font-semibold">Monthly</h3>
+                  <p className="mt-1 text-sm text-foreground/50">Flexible, cancel anytime</p>
+                  <p className="text-3xl font-bold mt-2">$18<span className="text-sm font-normal text-foreground/40">/mo</span></p>
+                  <Button className="mt-4 w-full" onClick={() => handleUpgrade("monthly")}>Upgrade</Button>
+                </CardContent>
+              </Card>
+              <Card className="border-2 border-primary ring-1 ring-primary/20 bg-primary/5">
+                <CardContent className="pt-6 text-center">
+                  <Badge className="mb-2 bg-primary text-primary-foreground">Best Value</Badge>
+                  <h3 className="font-heading text-lg font-semibold">Yearly</h3>
+                  <p className="mt-1 text-sm text-foreground/50">$144 billed annually</p>
+                  <p className="text-3xl font-bold mt-2">$12<span className="text-sm font-normal text-foreground/40">/mo</span></p>
+                  <p className="text-sm font-medium text-emerald-600 mt-1">Save 33%</p>
+                  <Button className="mt-4 w-full bg-gradient-to-r from-primary to-violet-600" onClick={() => handleUpgrade("yearly")}>Upgrade</Button>
+                </CardContent>
+              </Card>
+            </div>
+          ) : (
+            <div className="rounded-xl border border-emerald-200/50 bg-emerald-50/30 p-6 text-center">
+              <p className="font-heading text-lg font-semibold text-emerald-800">
+                ✅ You&apos;re on the {currentPlan.charAt(0).toUpperCase() + currentPlan.slice(1)} plan
+              </p>
+              <p className="text-sm text-emerald-700 mt-1">
+                {isOnTrial ? "Your 14-day free trial is active." : "Your subscription is active."}
+                {" "}Use the button above to manage billing, update payment method, or cancel.
+              </p>
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>
