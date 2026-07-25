@@ -61,7 +61,7 @@ export function RegisterForm() {
       <CardContent className="pt-6 space-y-4">
         <div className="space-y-2 text-center">
           <p className="text-sm text-zinc-500">
-            Get started with your 14-day free trial. No credit card required.
+            Get started with your 14-day free trial. Cancel anytime.
           </p>
         </div>
 

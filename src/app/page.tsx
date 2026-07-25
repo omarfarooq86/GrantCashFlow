@@ -13,7 +13,7 @@ export default async function LandingPage() {
 
   const faqs = [
     { q: "How does the AI write proposals?", a: "Our AI uses your organization's profile, uploaded documents, and your answers to 10 simple questions to generate a complete, professional grant proposal draft. You review, edit, and refine before submitting." },
-    { q: "Is there a free trial?", a: "Yes! 14-day free trial with no credit card required. You get 10 AI proposal drafts and 10 AI scores during your trial — enough to write several real applications." },
+    { q: "Is there a free trial?", a: "Yes! 14-day free trial. You get 10 AI proposal drafts and 10 AI scores during your trial — enough to write several real applications." },
     { q: "Which grants can I find?", a: "We connect directly to Grants.gov for live federal grant listings. We also include curated foundation and corporate grant opportunities. You can search by keyword, category, and funder type." },
     { q: "Can my team collaborate?", a: "Yes! Invite board members and co-writers. They can review proposals, leave comments, and suggest edits — all inside GrantCashFlow." },
     { q: "Does GrantCashFlow submit proposals for me?", a: "No — and that's intentional. Every grant requires an authorized organizational representative to sign and submit through the funder's official portal. We help you write and track, but submission is done by you on Grants.gov or the foundation's website." },
@@ -210,7 +210,7 @@ export default async function LandingPage() {
         <section className="border-t border-violet-200/20 bg-violet-50/20 px-4 py-28">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="font-heading text-4xl font-bold tracking-tight sm:text-5xl">Ready to win more grants?</h2>
-            <p className="mt-4 text-lg text-foreground/70">Start your 14-day free trial. No credit card required. Cancel anytime.</p>
+            <p className="mt-4 text-lg text-foreground/70">Start your 14-day free trial. Cancel anytime.</p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/register"><Button size="lg" className="h-12 px-8 bg-primary shadow-xl shadow-primary/20 text-base">Start Free Trial <ArrowRight className="ml-2 h-4 w-4" /></Button></Link>
               <Link href="/demo"><Button size="lg" variant="outline" className="h-12 px-8 text-base"><Sparkles className="mr-2 h-4 w-4" /> Live Demo</Button></Link>

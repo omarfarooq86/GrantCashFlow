@@ -87,7 +87,7 @@ export default function DocsPage() {
 
       <div className="mt-16 rounded-2xl border-2 border-primary/20 bg-primary/5 p-8 text-center">
         <h2 className="font-display text-xl font-bold">Ready to get started?</h2>
-        <p className="mt-2 text-sm text-foreground/50">Try GrantCashFlow free for 14 days. No credit card required.</p>
+        <p className="mt-2 text-sm text-foreground/50">Try GrantCashFlow free for 14 days. Cancel anytime.</p>
         <div className="mt-4 flex justify-center gap-3">
           <Link href="/demo">
             <Badge className="cursor-pointer px-4 py-2 text-sm">Try Live Demo</Badge>

@@ -24,7 +24,7 @@ export default async function RegisterPage() {
             Create your account
           </h1>
           <p className="mt-2 text-sm text-foreground/50">
-            Start your 14-day free trial — no credit card required
+            Start your 14-day free trial. Cancel anytime.
           </p>
         </div>
         <RegisterForm />
