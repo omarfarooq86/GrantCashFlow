@@ -4,6 +4,7 @@ import { QueryProvider } from "@/components/providers/query-provider";
 import { AuthProvider } from "@/components/providers/auth-provider";
 import { PaddleProvider } from "@/components/providers/paddle-provider";
 import { Toaster } from "@/components/ui/sonner";
+import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -54,6 +55,7 @@ export default function RootLayout({
           <PaddleProvider>
             {children}
             <Toaster position="top-center" richColors closeButton />
+            <Analytics />
           </PaddleProvider>
           </QueryProvider>
         </AuthProvider>
