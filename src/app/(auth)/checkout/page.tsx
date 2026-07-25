@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { usePaddle } from "@/components/providers/paddle-provider";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -12,7 +13,6 @@ export default function CheckoutPage() {
   const paddle = usePaddle();
   const router = useRouter();
   const [opening, setOpening] = useState(false);
-  const [skipped, setSkipped] = useState(false);
 
   const priceId = process.env.NEXT_PUBLIC_PADDLE_MONTHLY_PRICE_ID;
 
@@ -36,11 +36,6 @@ export default function CheckoutPage() {
         setOpening(false);
       }
     }, 500);
-  };
-
-  const handleSkip = () => {
-    setSkipped(true);
-    router.push("/onboarding");
   };
 
   useEffect(() => {
@@ -84,13 +79,6 @@ export default function CheckoutPage() {
           </CardContent>
         </Card>
 
-        <button
-          onClick={handleSkip}
-          disabled={skipped}
-          className="text-sm text-foreground/40 hover:text-foreground/60 transition-colors"
-        >
-          {skipped ? "Redirecting..." : "Skip for now — start with free plan"}
-        </button>
       </div>
     </div>
   );
