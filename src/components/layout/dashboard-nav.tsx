@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { useSession } from "next-auth/react";
 import {
   LayoutDashboard,
   Search,
@@ -13,6 +14,7 @@ import {
   Settings,
   Sparkles,
   ChevronLeft,
+  Shield,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -36,6 +38,23 @@ const navigation = [
 export function DashboardNav() {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
+  const { data: session } = useSession();
+  const isAdmin = (session?.user as any)?.role === "admin";
+
+  const navigation = [
+    {
+      section: "Main",
+      items: [
+        { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+        { name: "Discover Grants", href: "/dashboard/grants", icon: Search },
+        { name: "My Proposals", href: "/dashboard/proposals", icon: FileText },
+        { name: "Calendar", href: "/dashboard/calendar", icon: Calendar },
+        { name: "Documents", href: "/dashboard/documents", icon: FolderOpen },
+        ...(isAdmin ? [{ name: "Admin Panel", href: "/dashboard/admin", icon: Shield }] : []),
+      ],
+    },
+    { section: "Settings", items: [{ name: "Settings", href: "/dashboard/settings", icon: Settings }] },
+  ];
 
   return (
     <div

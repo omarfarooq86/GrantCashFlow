@@ -50,12 +50,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async session({ session, token }) {
       if (session.user) {
         session.user.id = token.sub!;
+        (session.user as any).role = token.role || "member";
       }
       return session;
     },
     async jwt({ token, user }) {
       if (user) {
         token.id = user.id;
+        const dbUser = await prisma.user.findUnique({ where: { id: user.id }, select: { role: true } });
+        token.role = dbUser?.role || "member";
       }
       return token;
     },
