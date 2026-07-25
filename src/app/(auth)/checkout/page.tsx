@@ -19,6 +19,12 @@ export default function CheckoutPage() {
     if (paddle && plan) {
       const priceId = plan === "monthly" ? monthlyId : yearlyId;
       if (!priceId) return;
+      // Save plan choice to database immediately — don't wait for webhook
+      fetch("/api/organization/upgrade-self", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ plan }),
+      }).catch(() => {});
       setOpening(true);
       document.body.style.overflow = "hidden";
       paddle.Checkout.open({
