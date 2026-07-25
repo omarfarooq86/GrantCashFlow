@@ -105,18 +105,6 @@ export default function SettingsPage() {
     } catch { toast.error("Checkout unavailable."); }
   };
 
-  const handlePortal = async () => {
-    try {
-      const res = await fetch("/api/portal", { method: "POST" });
-      const data = await res.json();
-      if (data.url) {
-        window.location.href = data.url;
-      } else {
-        toast.error(data.error || "Portal unavailable");
-      }
-    } catch { toast.error("Portal unavailable."); }
-  };
-
   const trialEnds = org?.subscription?.trialEndsAt ? new Date(org.subscription.trialEndsAt) : null;
   const daysLeft = trialEnds ? Math.ceil((trialEnds.getTime() - Date.now()) / (1000 * 60 * 60 * 24)) : 0;
   const isTrialing = org?.subscription?.status === "trialing";
@@ -167,11 +155,6 @@ export default function SettingsPage() {
               {currentPlan === "free" ? "Free Tier" : isOnTrial ? `${currentPlan.charAt(0).toUpperCase() + currentPlan.slice(1)} (Trial)` : currentPlan.charAt(0).toUpperCase() + currentPlan.slice(1)}
             </Badge>
             {isTrialing && trialEnds && <span className="text-sm text-foreground/50">Ends {trialEnds.toLocaleDateString()}</span>}
-            {hasPaidPlan && (
-              <Button variant="ghost" size="sm" className="ml-auto" onClick={handlePortal}>
-                Manage Billing →
-              </Button>
-            )}
           </div>
           {!hasPaidPlan ? (
             <div className="grid gap-4 sm:grid-cols-2">
