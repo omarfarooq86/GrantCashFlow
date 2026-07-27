@@ -45,7 +45,7 @@ export default function ComparePage() {
           <Sparkles className="mx-auto mb-2 h-8 w-8 text-primary" />
           <p className="font-display text-2xl font-bold text-primary">GrantCashFlow</p>
           <p className="mt-1 text-sm text-foreground/50">Built for small nonprofits</p>
-          <p className="mt-3 text-sm">$29-149/mo • 14-day trial</p>
+          <p className="mt-3 text-sm">$18/mo or $12/mo yearly • 14-day trial</p>
           <Link href="/register">
             <Button className="mt-4 w-full">Start Free Trial →</Button>
           </Link>
