@@ -17,6 +17,7 @@ export function middleware(request: NextRequest) {
     pathname === "/robots.txt" ||
     pathname === "/sitemap.xml" ||
     pathname === "/llms.txt" ||
+    pathname === "/opengraph-image" ||
     pathname.startsWith("/about") ||
     pathname.startsWith("/free-grant-writing-tools") ||
     pathname.startsWith("/demo") ||
