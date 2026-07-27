@@ -6,6 +6,7 @@ import { ArrowRight, Sparkles, CheckCircle2, Star, ChevronDown } from "lucide-re
 import { AnimatedCounter } from "./animated-counter";
 import { FAQList } from "./faq-list";
 import { TrustedCarousel } from "./trusted-carousel";
+import { FAQSchema } from "@/components/seo/schema";
 
 export default async function LandingPage() {
   const session = await auth();
@@ -228,6 +229,7 @@ export default async function LandingPage() {
 
         {/* FAQ */}
         <section id="faq" className="px-4 py-28">
+          <FAQSchema faqs={faqs} />
           <div className="mx-auto max-w-3xl">
             <div className="text-center mb-16">
               <p className="text-sm font-bold uppercase tracking-[0.2em] text-primary/50">FAQ</p>

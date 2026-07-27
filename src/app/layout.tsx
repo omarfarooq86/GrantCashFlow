@@ -53,6 +53,14 @@ export const metadata: Metadata = {
     url: "https://www.grantcashflow.com",
     siteName: "GrantCashFlow",
     type: "website",
+    images: [
+      {
+        url: "https://www.grantcashflow.com/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "GrantCashFlow — AI-Powered Grant Writing for Nonprofits",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",

@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Calendar, ArrowLeft, ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
+import { ArticleSchema, BreadcrumbSchema } from "@/components/seo/schema";
 
 interface PostContent {
   title: string;
@@ -211,6 +212,19 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+      <ArticleSchema
+        title={post.title}
+        description={post.excerpt}
+        datePublished={post.date}
+        url={`https://www.grantcashflow.com/blog/${slug}`}
+      />
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", url: "https://www.grantcashflow.com/" },
+          { name: "Blog", url: "https://www.grantcashflow.com/blog" },
+          { name: post.title, url: `https://www.grantcashflow.com/blog/${slug}` },
+        ]}
+      />
       <Link href="/blog" className="inline-flex items-center gap-1 text-sm text-foreground/40 hover:text-foreground mb-8">
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to Blog

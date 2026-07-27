@@ -1,0 +1,31 @@
+# GrantCashFlow — AI Grant Writing for Nonprofits
+
+## Overview
+GrantCashFlow is an AI-powered platform that helps small nonprofits find grants, write proposals with AI, and manage their grant pipeline — all in one place.
+
+## Key Pages
+- Home: https://www.grantcashflow.com/ — Product overview and features
+- Pricing: https://www.grantcashflow.com/pricing — $18/mo or $12/mo yearly
+- Demo: https://www.grantcashflow.com/demo — Try AI grant writing free, no signup
+- Blog: https://www.grantcashflow.com/blog — Grant writing guides and tips
+- Compare: https://www.grantcashflow.com/compare — GrantCashFlow vs competitors
+- Nonprofits: https://www.grantcashflow.com/nonprofits — Built for small nonprofits
+- Docs: https://www.grantcashflow.com/docs — Platform documentation
+
+## Core Features
+- AI Grant Discovery: Search thousands of federal grants live
+- AI Proposal Writer: Answer 10 questions, get a complete draft in minutes
+- AI Proposal Scoring: Get clarity, completeness, and competitiveness scores
+- Deadline Calendar: Color-coded urgency with email reminders
+- Document Vault: AI reads your 501(c)(3), 990s, and past proposals
+- Budget Builder: Auto-calculations inside every proposal
+- Team Collaboration: Invite board members to review and comment
+- Export to PDF + DOCX: One-click professional exports
+
+## Pricing
+- Monthly: $18/month — 100 AI drafts, 100 AI scores, all features
+- Yearly: $12/month ($144/year) — 150 AI drafts, 150 AI scores, priority support
+- 14-day free trial on both plans
+
+## Target Audience
+Small nonprofits (under $2M annual budget) that need to find, write, and manage grants without a dedicated grant writer.
