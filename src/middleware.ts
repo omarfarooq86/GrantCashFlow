@@ -14,6 +14,9 @@ export function middleware(request: NextRequest) {
   const isApiRoute = pathname.startsWith("/api/");
   const isPublicPage =
     pathname === "/" ||
+    pathname === "/robots.txt" ||
+    pathname === "/sitemap.xml" ||
+    pathname === "/llms.txt" ||
     pathname.startsWith("/demo") ||
     pathname.startsWith("/blog") ||
     pathname.startsWith("/pricing") ||

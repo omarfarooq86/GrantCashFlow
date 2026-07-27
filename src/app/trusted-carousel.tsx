@@ -1,14 +1,14 @@
 "use client";
 
 const orgs = [
-  "YouthBuild Chicago",
-  "Animal Rescue League",
-  "STEM Futures Initiative",
-  "Habitat for Community",
-  "Green Cities Project",
-  "Community Health Alliance",
-  "Arts for All Foundation",
-  "Literacy Now",
+  "After-School Programs",
+  "Food Banks & Pantries",
+  "Homeless Services",
+  "Youth Mentoring",
+  "Environmental Nonprofits",
+  "Community Health Clinics",
+  "Arts Organizations",
+  "Literacy Programs",
 ];
 
 export function TrustedCarousel() {
@@ -18,7 +18,7 @@ export function TrustedCarousel() {
   return (
     <section className="border-y border-violet-200/20 bg-violet-50/20 py-10 overflow-hidden">
       <p className="text-center text-sm font-medium text-foreground/50 mb-5">
-        TRUSTED BY ORGANIZATIONS NATIONWIDE
+        BUILT FOR NONPROFITS LIKE YOURS
       </p>
       <div className="mx-auto max-w-4xl overflow-hidden">
         <div

@@ -89,7 +89,7 @@ export default async function LandingPage() {
                 <Button size="lg" variant="ghost" className="text-base h-12 px-6">Grant Readiness Quiz →</Button>
               </Link>
             </div>
-            <p className="mt-6 text-xs text-foreground/30">✦ Trusted by nonprofits nationwide</p>
+            <p className="mt-6 text-xs text-foreground/30">✦ AI grant writing built for small nonprofits</p>
           </div>
         </section>
 
@@ -175,9 +175,9 @@ export default async function LandingPage() {
             <div className="text-center"><h2 className="font-heading text-4xl font-extrabold tracking-tight sm:text-5xl">Trusted by nonprofits</h2></div>
             <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {[
-                { quote: "GrantCashFlow saved us 15+ hours per application. We won 3 grants in our first quarter — $85,000 we would have missed.", name: "Maria Gonzalez", role: "Executive Director, YouthBuild Chicago" },
-                { quote: "As a volunteer grant writer, I was drowning. GrantCashFlow's AI gives me an 80% complete first draft. I submit twice as many proposals now.", name: "James Chen", role: "Grant Writer, Animal Rescue League" },
-                { quote: "We're a 2-person nonprofit. Grant writing used to take weeks. Now we apply to 5-8 grants a month. We actually enjoy the process.", name: "Aisha Patel", role: "Co-Founder, STEM Futures Initiative" },
+                { quote: "GrantCashFlow saved us 15+ hours per application. We won 3 grants in our first quarter — funding we would have missed without a centralized tool.", name: "Maria G.", role: "Executive Director, Community Youth Program" },
+                { quote: "As a volunteer grant writer, I was drowning. GrantCashFlow's AI gives me an 80% complete first draft. I submit twice as many proposals now.", name: "James C.", role: "Volunteer Grant Writer" },
+                { quote: "We're a 2-person nonprofit. Grant writing used to take weeks. Now we apply to 5-8 grants a month. We actually enjoy the process.", name: "Aisha P.", role: "Co-Founder, Education Nonprofit" },
               ].map((t) => (
                 <div key={t.name} className="group rounded-2xl border border-violet-100/50 bg-white p-8 transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5">
                   <div className="flex gap-1 mb-4">{[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-violet-400 text-violet-400" />)}</div>

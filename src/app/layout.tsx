@@ -5,6 +5,7 @@ import { AuthProvider } from "@/components/providers/auth-provider";
 import { PaddleProvider } from "@/components/providers/paddle-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@vercel/analytics/next";
+import { OrganizationSchema, SoftwareAppSchema, WebSiteSchema } from "@/components/seo/schema";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -31,11 +32,32 @@ export const metadata: Metadata = {
     "Find grants, draft proposals with AI, and manage your pipeline — built for small nonprofits.",
   keywords: ["grant writing", "AI grant writer", "nonprofit grants", "grant management"],
   icons: { icon: "/favicon.svg" },
+  metadataBase: new URL("https://www.grantcashflow.com"),
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     title: "GrantCashFlow — AI-Powered Grant Writing",
     description: "Find grants, draft proposals with AI, and manage your grant pipeline.",
-    type: "website",
+    url: "https://www.grantcashflow.com",
     siteName: "GrantCashFlow",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "GrantCashFlow — AI-Powered Grant Writing",
+    description: "Find grants, draft proposals with AI, and manage your grant pipeline.",
   },
 };
 
@@ -51,6 +73,9 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
+        <OrganizationSchema />
+        <SoftwareAppSchema />
+        <WebSiteSchema />
         <AuthProvider>
           <QueryProvider>
           <PaddleProvider>

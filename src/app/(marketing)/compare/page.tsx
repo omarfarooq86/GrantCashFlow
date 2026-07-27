@@ -19,7 +19,7 @@ const rows = [
   { feature: "Status Workflow", grantcashflow: "✅ Draft→Submitted→Won/Rejected", grantcopilot: "❌ Not available", winner: "grantcashflow" },
   { feature: "Public Demo", grantcashflow: "✅ Try AI without signing up", grantcopilot: "❌ Must create account", winner: "grantcashflow" },
   { feature: "Free Trial", grantcashflow: "✅ 14 days", grantcopilot: "⚠️ 7 days", winner: "grantcashflow" },
-  { feature: "Pricing", grantcashflow: "$29-149/mo (3 tiers)", grantcopilot: "$24/mo (one plan)", winner: "grantcopilot" },
+  { feature: "Pricing", grantcashflow: "$18/mo or $12/mo (yearly)", grantcopilot: "$24/mo (one plan)", winner: "grantcashflow" },
   { feature: "Agency Templates", grantcashflow: "⚠️ Generic questionnaire", grantcopilot: "✅ NIH, NSF, SBIR specific", winner: "grantcopilot" },
   { feature: "Content & Blog", grantcashflow: "⚠️ New (growing)", grantcopilot: "✅ 24 articles", winner: "grantcopilot" },
   { feature: "Video Demo", grantcashflow: "❌ Coming soon", grantcopilot: "✅ Available", winner: "grantcopilot" },

@@ -21,6 +21,32 @@ const nextConfig: NextConfig = {
 
   // Enable React strict mode for development
   reactStrictMode: true,
+
+  // Security & caching headers
+  async headers() {
+    return [
+      // Cache public marketing pages at CDN level
+      {
+        source: "/((?!dashboard|api|onboarding|welcome|register|login).*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, s-maxage=3600, stale-while-revalidate=86400",
+          },
+        ],
+      },
+      // Security headers for all pages
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -18,7 +18,7 @@ const sections = [
   {
     icon: FileText,
     title: "Writing Proposals with AI",
-    desc: "Our AI (powered by advanced AI) generates complete grant proposals from your answers to a simple questionnaire.",
+    desc: "Our AI generates complete grant proposals from your answers to a simple questionnaire. Powered by advanced language models trained on successful grant applications.",
     items: ["Click 'New Proposal' or 'Start Proposal' on a grant", "Answer 10 questions about your program", "AI generates a complete draft in ~30 seconds", "Review, edit, and refine in the built-in editor", "Use 'Score My Proposal' to get AI feedback on quality"],
   },
   {
