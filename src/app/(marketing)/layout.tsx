@@ -26,7 +26,7 @@ export default async function MarketingLayout({ children }: { children: React.Re
           </div>
         </div>
       </header>
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 overflow-x-hidden">{children}</main>
       <footer className="border-t border-violet-200/30 bg-white/40 px-4 py-10">
         <div className="mx-auto max-w-7xl flex flex-col sm:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-2.5 font-display font-semibold text-primary">

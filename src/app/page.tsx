@@ -21,7 +21,7 @@ export default async function LandingPage() {
   ];
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-b from-[#f8f7fc] via-white to-[#f8f7fc]">
+    <div className="flex flex-col min-h-screen bg-gradient-to-b from-[#f8f7fc] via-white to-[#f8f7fc] overflow-x-hidden">
       {/* Nav */}
       <header className="sticky top-0 z-50 border-b border-violet-100/50 bg-white/70 backdrop-blur-2xl supports-[backdrop-filter]:bg-white/50">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
