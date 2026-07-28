@@ -50,14 +50,14 @@ export default async function LandingPage() {
         </div>
       </header>
 
-      <main>
+      <main className="overflow-x-hidden">
         {/* Hero */}
         <section className="relative overflow-hidden px-4 pt-28 pb-36 sm:px-6 lg:px-8">
           {/* Background effects */}
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-20 right-[10%] w-[500px] h-[500px] rounded-full bg-gradient-to-br from-violet-200/30 to-indigo-100/20 blur-3xl" />
-            <div className="absolute bottom-10 left-[5%] w-[400px] h-[400px] rounded-full bg-gradient-to-tr from-indigo-200/20 to-violet-100/30 blur-3xl" />
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[300px] bg-gradient-to-r from-transparent via-violet-100/10 to-transparent blur-2xl" />
+          <div className="absolute inset-0 pointer-events-none overflow-hidden">
+            <div className="absolute top-20 right-[10%] max-w-full w-[500px] h-[500px] rounded-full bg-gradient-to-br from-violet-200/30 to-indigo-100/20 blur-3xl" />
+            <div className="absolute bottom-10 left-[5%] max-w-full w-[400px] h-[400px] rounded-full bg-gradient-to-tr from-indigo-200/20 to-violet-100/30 blur-3xl" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-full w-[800px] h-[300px] bg-gradient-to-r from-transparent via-violet-100/10 to-transparent blur-2xl" />
           </div>
           <div className="relative mx-auto max-w-4xl text-center">
             <Badge className="mb-8 bg-violet-100/80 text-violet-700 hover:bg-violet-100 text-sm px-5 py-2 rounded-full border-2 border-violet-200/50 shadow-sm backdrop-blur-sm">
@@ -257,7 +257,7 @@ export default async function LandingPage() {
             <div className="flex items-center gap-2.5 font-heading font-bold text-primary">
               <div className="flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-primary to-violet-500"><Sparkles className="h-3.5 w-3.5 text-white" /></div>GrantCashFlow
             </div>
-            <div className="flex gap-6 text-sm text-foreground/40">
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-foreground/40">
               <Link href="/score" className="hover:text-foreground transition-colors">Grant Readiness</Link>
               <Link href="/blog" className="hover:text-foreground transition-colors">Blog</Link>
               <Link href="/docs" className="hover:text-foreground transition-colors">Docs</Link>

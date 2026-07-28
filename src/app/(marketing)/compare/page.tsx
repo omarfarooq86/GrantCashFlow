@@ -61,9 +61,9 @@ export default function ComparePage() {
       </div>
 
       {/* Feature Table */}
-      <div className="rounded-2xl border border-violet-200/30 bg-white/70 overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+      <div className="rounded-2xl border border-violet-200/30 bg-white/70 overflow-hidden max-w-full">
+        <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+          <table className="text-sm min-w-[500px] w-full">
             <thead>
               <tr className="border-b border-violet-200/30 bg-violet-50/30">
                 <th className="text-left px-6 py-4 font-semibold">Feature</th>

@@ -7,7 +7,7 @@ export default async function MarketingLayout({ children }: { children: React.Re
   const session = await auth();
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#faf8f4] bg-warm">
+    <div className="flex flex-col min-h-screen bg-[#faf8f4] bg-warm overflow-x-hidden">
       <header className="sticky top-0 z-50 border-b border-violet-200/30 bg-[#faf8f4]/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5">
@@ -35,7 +35,7 @@ export default async function MarketingLayout({ children }: { children: React.Re
             </div>
             GrantCashFlow
           </div>
-          <div className="flex gap-6 text-sm text-foreground/40">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-foreground/40">
             <Link href="/privacy" className="hover:text-foreground">Privacy</Link>
             <Link href="/terms" className="hover:text-foreground">Terms</Link>
             <Link href="/blog" className="hover:text-foreground">Blog</Link>
