@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { auth } from "@/lib/auth";
-import { ArrowRight, Sparkles, CheckCircle2, Star, ChevronDown } from "lucide-react";
+import { ArrowRight, Sparkles, CheckCircle2, Star, ChevronDown, Search, PenTool, TrendingUp, Calendar, FileText, DollarSign, Users, Download, Play } from "lucide-react";
 import { AnimatedCounter } from "./animated-counter";
 import { FAQList } from "./faq-list";
 import { TrustedCarousel } from "./trusted-carousel";
@@ -22,6 +22,7 @@ export default async function LandingPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-b from-[#f8f7fc] via-white to-[#f8f7fc] overflow-x-hidden">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-primary focus:text-primary-foreground focus:px-4 focus:py-2 focus:rounded-lg focus:text-sm focus:font-medium focus:shadow-lg">Skip to content</a>
       {/* Nav */}
       <header className="sticky top-0 z-50 border-b border-violet-100/50 bg-white/70 backdrop-blur-2xl supports-[backdrop-filter]:bg-white/50">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -50,7 +51,7 @@ export default async function LandingPage() {
         </div>
       </header>
 
-      <main className="overflow-x-hidden">
+      <main className="overflow-x-hidden" id="main-content">
         {/* Hero */}
         <section className="relative overflow-hidden px-4 pt-28 pb-36 sm:px-6 lg:px-8">
           {/* Background effects */}
@@ -86,10 +87,10 @@ export default async function LandingPage() {
                   <Sparkles className="mr-2 h-4 w-4" /> Live Demo
                 </Button>
               </Link>
-              <Link href="/score">
-                <Button size="lg" variant="ghost" className="text-base h-12 px-6">Grant Readiness Quiz →</Button>
-              </Link>
             </div>
+            <p className="mt-8 text-sm text-foreground/50">
+              <Link href="/score" className="underline underline-offset-2 hover:text-foreground transition-colors">Take our free grant readiness quiz →</Link>
+            </p>
             <p className="mt-6 text-xs text-foreground/30">✦ AI grant writing built for small nonprofits</p>
           </div>
         </section>
@@ -126,18 +127,20 @@ export default async function LandingPage() {
             </div>
             <div className="mt-20 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {[
-                { icon: "🔍", title: "AI Grant Discovery", desc: "Search thousands of federal grants live. Filter by category, funder, and amount." },
-                { icon: "✍️", title: "AI Proposal Writer", desc: "Answer 10 questions. AI drafts a complete proposal using your org's documents." },
-                { icon: "📊", title: "AI Proposal Scoring", desc: "Get scores on clarity, completeness, and competitiveness with actionable feedback." },
-                { icon: "📅", title: "Deadline Calendar", desc: "Overdue, upcoming, and unscheduled views. Color-coded urgency. Email reminders." },
-                { icon: "📄", title: "Document Vault", desc: "Upload 501(c)(3), 990s, budgets. AI reads them and reuses info in every proposal." },
-                { icon: "💰", title: "Budget Builder", desc: "Create grant budgets with auto-calculations inside every proposal editor." },
-                { icon: "👥", title: "Team Collaboration", desc: "Invite board members to review. Comment, suggest edits, approve — all in one place." },
-                { icon: "📤", title: "Export to PDF + DOCX", desc: "One-click professional exports. Print-ready for any submission portal." },
-                { icon: "🪄", title: "Live Demo", desc: "Try AI grant writing without signing up. See a real proposal in seconds." },
+                { icon: Search, title: "AI Grant Discovery", desc: "Search thousands of federal grants live. Filter by category, funder, and amount." },
+                { icon: PenTool, title: "AI Proposal Writer", desc: "Answer 10 questions. AI drafts a complete proposal using your org's documents." },
+                { icon: TrendingUp, title: "AI Proposal Scoring", desc: "Get scores on clarity, completeness, and competitiveness with actionable feedback." },
+                { icon: Calendar, title: "Deadline Calendar", desc: "Overdue, upcoming, and unscheduled views. Color-coded urgency. Email reminders." },
+                { icon: FileText, title: "Document Vault", desc: "Upload 501(c)(3), 990s, budgets. AI reads them and reuses info in every proposal." },
+                { icon: DollarSign, title: "Budget Builder", desc: "Create grant budgets with auto-calculations inside every proposal editor." },
+                { icon: Users, title: "Team Collaboration", desc: "Invite board members to review. Comment, suggest edits, approve — all in one place." },
+                { icon: Download, title: "Export to PDF + DOCX", desc: "One-click professional exports. Print-ready for any submission portal." },
+                { icon: Play, title: "Live Demo", desc: "Try AI grant writing without signing up. See a real proposal in seconds." },
               ].map((f) => (
                 <div key={f.title} className="group rounded-2xl border border-violet-100/50 bg-white p-7 transition-all duration-300 hover:border-primary/20 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-0.5">
-                  <div className="mb-5 text-3xl group-hover:scale-110 transition-transform duration-300">{f.icon}</div>
+                  <div className="mb-5 text-primary/60 group-hover:text-primary group-hover:scale-110 transition-all duration-300">
+                    <f.icon className="h-8 w-8" aria-hidden="true" />
+                  </div>
                   <h3 className="font-heading text-lg font-semibold">{f.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-foreground/60">{f.desc}</p>
                 </div>
@@ -257,7 +260,7 @@ export default async function LandingPage() {
             <div className="flex items-center gap-2.5 font-heading font-bold text-primary">
               <div className="flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-primary to-violet-500"><Sparkles className="h-3.5 w-3.5 text-white" /></div>GrantCashFlow
             </div>
-            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-foreground/40">
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-foreground/60">
               <Link href="/score" className="hover:text-foreground transition-colors">Grant Readiness</Link>
               <Link href="/blog" className="hover:text-foreground transition-colors">Blog</Link>
               <Link href="/docs" className="hover:text-foreground transition-colors">Docs</Link>
@@ -266,7 +269,7 @@ export default async function LandingPage() {
               <Link href="/privacy" className="hover:text-foreground transition-colors">Privacy</Link>
               <Link href="/terms" className="hover:text-foreground transition-colors">Terms</Link>
             </div>
-            <p className="text-sm text-foreground/30">&copy; {new Date().getFullYear()} GrantCashFlow.</p>
+            <p className="text-sm text-foreground/50">&copy; {new Date().getFullYear()} GrantCashFlow.</p>
           </div>
         </footer>
       </main>

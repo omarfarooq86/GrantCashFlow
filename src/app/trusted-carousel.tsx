@@ -38,12 +38,18 @@ export function TrustedCarousel() {
           ))}
         </div>
       </div>
-      <style jsx>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @keyframes scroll {
           0% { transform: translateX(0); }
           100% { transform: translateX(-50%); }
         }
-      `}</style>
+        @media (prefers-reduced-motion: reduce) {
+          * {
+            animation-duration: 0s !important;
+            animation-name: none !important;
+          }
+        }
+      ` }} />
     </section>
   );
 }

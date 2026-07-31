@@ -14,6 +14,13 @@ export function AnimatedCounter({ end, isDecimal = false, duration = 2000 }: Ani
   const started = useRef(false);
 
   useEffect(() => {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setCount(isDecimal ? end / 10 : end);
+      started.current = true;
+      return;
+    }
+
     const el = ref.current;
     if (!el || started.current) return;
 

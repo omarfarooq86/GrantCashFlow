@@ -13,29 +13,44 @@ export function FAQList({ faqs }: { faqs: FAQ[] }) {
 
   return (
     <div className="space-y-3">
-      {faqs.map((faq, i) => (
-        <div
-          key={i}
-          className="rounded-xl border border-violet-200/20 bg-white/80 px-6"
-        >
-          <button
-            className="flex w-full items-center justify-between py-4 text-left font-medium hover:cursor-pointer"
-            onClick={() => setOpen(open === i ? null : i)}
+      {faqs.map((faq, i) => {
+        const isOpen = open === i;
+        const headerId = `faq-header-${i}`;
+        const panelId = `faq-panel-${i}`;
+        return (
+          <div
+            key={i}
+            className="rounded-xl border border-violet-200/20 bg-white/80 px-6"
           >
-            {faq.q}
-            <ChevronDown
-              className={`h-4 w-4 flex-shrink-0 transition-transform duration-200 ${
-                open === i ? "rotate-180" : ""
-              }`}
-            />
-          </button>
-          {open === i && (
-            <div className="text-sm text-foreground/70 leading-relaxed pb-4">
+            <h3>
+              <button
+                id={headerId}
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                className="flex w-full items-center justify-between py-4 text-left font-medium hover:cursor-pointer"
+                onClick={() => setOpen(isOpen ? null : i)}
+              >
+                {faq.q}
+                <ChevronDown
+                  className={`h-4 w-4 flex-shrink-0 transition-transform duration-200 ${
+                    isOpen ? "rotate-180" : ""
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+            </h3>
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={headerId}
+              hidden={!isOpen}
+              className="text-sm text-foreground/70 leading-relaxed pb-4"
+            >
               {faq.a}
             </div>
-          )}
-        </div>
-      ))}
+          </div>
+        );
+      })}
     </div>
   );
 }

@@ -35,13 +35,13 @@ export default async function MarketingLayout({ children }: { children: React.Re
             </div>
             GrantCashFlow
           </div>
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-foreground/40">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-foreground/60">
             <Link href="/privacy" className="hover:text-foreground">Privacy</Link>
             <Link href="/terms" className="hover:text-foreground">Terms</Link>
             <Link href="/blog" className="hover:text-foreground">Blog</Link>
             <Link href="/demo" className="hover:text-foreground">Demo</Link>
           </div>
-          <p className="text-sm text-foreground/30">&copy; {new Date().getFullYear()} GrantCashFlow.</p>
+          <p className="text-sm text-foreground/50">&copy; {new Date().getFullYear()} GrantCashFlow.</p>
         </div>
       </footer>
     </div>
