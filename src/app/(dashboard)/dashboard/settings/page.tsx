@@ -166,23 +166,23 @@ export default function SettingsPage() {
                   <Button className="mt-4 w-full" onClick={() => handleUpgrade("monthly")}>Upgrade</Button>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-primary ring-1 ring-primary/20 bg-primary/5">
+              <Card className="border-2 border-primary ring-1 ring-primary/20 bg-[#4c1d95]/5">
                 <CardContent className="pt-6 text-center">
                   <Badge className="mb-2 bg-primary text-primary-foreground">Best Value</Badge>
                   <h3 className="font-heading text-lg font-semibold">Yearly</h3>
                   <p className="mt-1 text-sm text-foreground/50">$144 billed annually</p>
                   <p className="text-3xl font-bold mt-2">$12<span className="text-sm font-normal text-foreground/40">/mo</span></p>
-                  <p className="text-sm font-medium text-emerald-600 mt-1">Save 33%</p>
-                  <Button className="mt-4 w-full bg-gradient-to-r from-primary to-violet-600" onClick={() => handleUpgrade("yearly")}>Upgrade</Button>
+                  <p className="text-sm font-medium text-violet-600 mt-1">Save 33%</p>
+                  <Button className="mt-4 w-full bg-gradient-to-r from-[#4c1d95] to-[#7c3aed]" onClick={() => handleUpgrade("yearly")}>Upgrade</Button>
                 </CardContent>
               </Card>
             </div>
           ) : (
-            <div className="rounded-xl border border-emerald-200/50 bg-emerald-50/30 p-6 text-center">
+            <div className="rounded-xl border border-violet-200/50 bg-violet-50/30 p-6 text-center">
               <p className="font-heading text-lg font-semibold text-emerald-800">
                 ✅ You&apos;re on the {currentPlan.charAt(0).toUpperCase() + currentPlan.slice(1)} plan
               </p>
-              <p className="text-sm text-emerald-700 mt-1">
+              <p className="text-sm text-violet-700 mt-1">
                 {isOnTrial ? "Your 14-day free trial is active." : "Your subscription is active."}
                 {" "}Use the button above to manage billing, update payment method, or cancel.
               </p>

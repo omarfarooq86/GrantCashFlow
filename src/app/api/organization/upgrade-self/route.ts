@@ -27,7 +27,7 @@ export async function POST(request: Request) {
 
   // Don't downgrade an already active paid plan
   if (sub && sub.planTier !== "free" && sub.status === "active") {
-    return NextResponse.json({ success: true, planTier: sub.planTier });
+    return NextResponse.json({ success: true, planTier: sub.planTier, organizationId: org.id });
   }
 
   // Save the selected plan immediately
@@ -46,5 +46,5 @@ export async function POST(request: Request) {
     },
   });
 
-  return NextResponse.json({ success: true, planTier: plan });
+  return NextResponse.json({ success: true, planTier: plan, organizationId: org.id });
 }

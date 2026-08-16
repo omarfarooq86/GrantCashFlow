@@ -19,30 +19,41 @@ export default function CheckoutPage() {
     if (paddle && plan) {
       const priceId = plan === "monthly" ? monthlyId : yearlyId;
       if (!priceId) return;
-      // Save plan choice to database immediately — don't wait for webhook
-      fetch("/api/organization/upgrade-self", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan }),
-      }).catch(() => {});
-      setOpening(true);
-      document.body.style.overflow = "hidden";
-      paddle.Checkout.open({
-        items: [{ priceId, quantity: 1 }],
-        settings: {
-          displayMode: "overlay",
-          variant: "one-page",
-          allowLogout: false,
-          successUrl: `${window.location.origin}/onboarding`,
-        },
-      });
-      const checkClosed = setInterval(() => {
-        if (!document.querySelector("[data-paddle-checkout]")) {
-          document.body.style.overflow = "";
-          clearInterval(checkClosed);
-          setOpening(false);
-        }
-      }, 500);
+      // Save plan choice to the database immediately (don't wait for the
+      // webhook) and grab the org ID so we can pass it to Paddle as customData.
+      // Paddle echoes customData back in webhook events, which is how the
+      // webhook knows which organization a subscription belongs to.
+      (async () => {
+        let organizationId: string | null = null;
+        try {
+          const res = await fetch("/api/organization/upgrade-self", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ plan }),
+          });
+          const data = await res.json();
+          organizationId = data.organizationId || null;
+        } catch {}
+        setOpening(true);
+        document.body.style.overflow = "hidden";
+        paddle.Checkout.open({
+          items: [{ priceId, quantity: 1 }],
+          customData: organizationId ? { organizationId } : undefined,
+          settings: {
+            displayMode: "overlay",
+            variant: "one-page",
+            allowLogout: false,
+            successUrl: `${window.location.origin}/onboarding`,
+          },
+        });
+        const checkClosed = setInterval(() => {
+          if (!document.querySelector("[data-paddle-checkout]")) {
+            document.body.style.overflow = "";
+            clearInterval(checkClosed);
+            setOpening(false);
+          }
+        }, 500);
+      })();
     }
   }, [paddle, plan, monthlyId, yearlyId]);
 
@@ -82,7 +93,7 @@ export default function CheckoutPage() {
             <h3 className="font-heading text-lg font-bold">Monthly</h3>
             <p className="mt-1 text-xs text-foreground/50">Flexible, cancel anytime</p>
             <div className="mt-4"><span className="font-heading text-4xl font-extrabold">$18</span><span className="text-foreground/50">/mo</span></div>
-            <p className="mt-3 text-xs text-emerald-600 font-medium">14-day free trial</p>
+            <p className="mt-3 text-xs text-violet-600 font-medium">14-day free trial</p>
             <Button className="mt-5 w-full" variant="outline" onClick={(e) => { e.stopPropagation(); setPlan("monthly"); }}>
               <CreditCard className="mr-2 h-4 w-4" /> Select
             </Button>
@@ -94,7 +105,7 @@ export default function CheckoutPage() {
             <h3 className="font-heading text-lg font-bold">Yearly</h3>
             <p className="mt-1 text-xs text-foreground/50">$144/year — best value</p>
             <div className="mt-4"><span className="font-heading text-4xl font-extrabold">$12</span><span className="text-foreground/50">/mo</span></div>
-            <p className="mt-3 text-xs text-emerald-600 font-medium">14-day free trial · Save $72/year</p>
+            <p className="mt-3 text-xs text-violet-600 font-medium">14-day free trial · Save $72/year</p>
             <Button className="mt-5 w-full bg-gradient-to-r from-primary to-violet-600 shadow-md shadow-primary/20" onClick={(e) => { e.stopPropagation(); setPlan("yearly"); }}>
               <CreditCard className="mr-2 h-4 w-4" /> Select
             </Button>
@@ -102,7 +113,7 @@ export default function CheckoutPage() {
         </div>
 
         <div className="mt-6 text-center">
-          <div className="inline-flex items-center gap-2 text-xs text-emerald-700 bg-emerald-50 rounded-xl py-2 px-4">
+          <div className="inline-flex items-center gap-2 text-xs text-violet-700 bg-violet-50 rounded-xl py-2 px-4">
             <Shield className="h-3.5 w-3.5" />
             Cancel anytime before trial ends — no charge
           </div>

@@ -49,7 +49,7 @@ export default async function DashboardPage() {
       title: "Saved Grants",
       value: savedGrants,
       icon: Search,
-      color: "text-emerald-600 bg-gradient-to-br from-emerald-50 to-green-50",
+      color: "text-violet-600 bg-gradient-to-br from-emerald-50 to-green-50",
     },
     {
       title: "Upcoming Deadlines",

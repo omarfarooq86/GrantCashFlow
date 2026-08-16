@@ -257,7 +257,7 @@ export default function OnboardingPage() {
                     {uploading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Uploading...</> : "Browse Files"}
                   </Button>
                 </div>
-                {uploaded > 0 && <p className="text-center text-sm text-emerald-600">{uploaded} document{uploaded > 1 ? "s" : ""} uploaded</p>}
+                {uploaded > 0 && <p className="text-center text-sm text-violet-600">{uploaded} document{uploaded > 1 ? "s" : ""} uploaded</p>}
                 <p className="text-center text-sm text-zinc-400">
                   You can skip this and upload documents later.
                 </p>

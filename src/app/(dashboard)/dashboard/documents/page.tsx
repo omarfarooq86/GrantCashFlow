@@ -244,7 +244,7 @@ export default function DocumentsPage() {
               <Label>File</Label>
               <Input ref={fileRef} type="file" accept=".txt,.csv,.md,.json,.html,.xml,.pdf" onChange={handleFilePick} />
               {fileName && (
-                <p className="text-xs text-emerald-600">✓ {fileName} selected</p>
+                <p className="text-xs text-violet-600">✓ {fileName} selected</p>
               )}
             </div>
           </div>

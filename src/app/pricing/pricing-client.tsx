@@ -109,7 +109,7 @@ export function PricingClient({ country }: { country: string | null }) {
               )}
             </div>
             {isYearly && (
-              <p className="mt-2 text-sm font-medium text-emerald-600">
+              <p className="mt-2 text-sm font-medium text-violet-600">
                 ${tier.savings} cheaper than monthly
               </p>
             )}
@@ -117,7 +117,7 @@ export function PricingClient({ country }: { country: string | null }) {
             <ul className="mt-8 space-y-3 text-left">
               {tier.features.map((f) => (
                 <li key={f} className="flex items-start gap-2 text-sm text-foreground/70">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-500" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-violet-500" />
                   {f}
                 </li>
               ))}

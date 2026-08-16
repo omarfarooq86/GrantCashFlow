@@ -33,11 +33,11 @@ export function DemoPageClient() {
       {step === "form" && (
         <>
           <div className="text-center mb-12">
-            <Badge className="mb-4 bg-violet-100 text-violet-800 px-3 py-1">Live Demo — No Signup</Badge>
+            <Badge className="mb-4 bg-slate-100 text-[#1E3A5F] px-3 py-1">Live Demo — No Signup</Badge>
             <h1 className="font-heading text-4xl font-bold tracking-tight sm:text-5xl">See AI Grant Writing in Action</h1>
             <p className="mt-4 text-lg text-foreground/70">Fill 4 fields below and AI will draft a sample proposal excerpt in seconds.</p>
           </div>
-          <Card className="border-violet-200/30 shadow-xl">
+          <Card className="border-slate-200/60 shadow-xl">
             <CardContent className="pt-8 space-y-5">
               <div className="space-y-2"><Label>Program Name *</Label><Input placeholder='e.g., "Youth Literacy Initiative"' value={form.program_name} onChange={(e) => setForm({ ...form, program_name: e.target.value })} /></div>
               <div className="space-y-2"><Label>Organization Mission *</Label><Textarea placeholder="e.g., Empowering underserved youth through education..." value={form.mission} onChange={(e) => setForm({ ...form, mission: e.target.value })} rows={2} /></div>
@@ -55,10 +55,10 @@ export function DemoPageClient() {
       {step === "generating" && (
         <div className="flex min-h-[50vh] items-center justify-center">
           <div className="text-center">
-            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10"><Sparkles className="h-8 w-8 animate-pulse text-primary" /></div>
+            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1E3A5F]/10"><Sparkles className="h-8 w-8 animate-pulse text-[#1E3A5F]" /></div>
             <h2 className="text-xl font-semibold">Writing your proposal...</h2>
             <p className="mt-2 text-foreground/70">AI is drafting a sample grant proposal excerpt.</p>
-            <Loader2 className="mx-auto mt-6 h-6 w-6 animate-spin text-primary" />
+            <Loader2 className="mx-auto mt-6 h-6 w-6 animate-spin text-[#1E3A5F]" />
           </div>
         </div>
       )}
@@ -70,7 +70,7 @@ export function DemoPageClient() {
             <h2 className="font-heading text-3xl font-bold">Here&apos;s your sample</h2>
             <p className="mt-2 text-foreground/70">This is what AI-generated proposals look like in GrantCashFlow.</p>
           </div>
-          <Card className="border-violet-200/30 shadow-xl mb-8">
+          <Card className="border-slate-200/60 shadow-xl mb-8">
             <CardContent className="pt-8">
               <div className="prose prose-sm max-w-none text-foreground/80 leading-relaxed whitespace-pre-line" dangerouslySetInnerHTML={{ __html: result.replace(/^## (.+)$/gm, '<h2 class="text-xl font-bold mt-6 mb-3">$1</h2>').replace(/^# (.+)$/gm, '<h1 class="text-2xl font-bold mt-6 mb-3">$1</h1>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n\n/g, '</p><p class="mb-3">').replace(/\n/g, '<br/>') }} />
             </CardContent>
@@ -78,7 +78,7 @@ export function DemoPageClient() {
           <div className="text-center space-y-4">
             <p className="text-lg text-foreground/70">Ready to write full proposals with your org&apos;s data?</p>
             <div className="flex justify-center gap-4">
-              <Link href="/register"><Button size="lg" className="h-12 px-8 bg-primary shadow-lg shadow-primary/20">Start Free 14-Day Trial <ArrowRight className="ml-2 h-4 w-4" /></Button></Link>
+              <Link href="/register"><Button size="lg" className="h-12 px-8 bg-primary shadow-lg shadow-[#1E3A5F]/20">Start Free 14-Day Trial <ArrowRight className="ml-2 h-4 w-4" /></Button></Link>
               <Button size="lg" variant="outline" className="h-12 px-8" onClick={reset}>Try Another</Button>
             </div>
           </div>

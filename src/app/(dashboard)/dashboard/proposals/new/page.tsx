@@ -77,7 +77,7 @@ export default function NewProposalPage() {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
         <div className="text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#4c1d95]/10">
             <Sparkles className="h-8 w-8 animate-pulse text-primary" />
           </div>
           <h2 className="text-xl font-semibold">Generating Your Proposal</h2>

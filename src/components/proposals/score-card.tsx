@@ -52,13 +52,13 @@ export function ScoreCard({ proposalId, content, grantTitle }: ScoreCardProps) {
   };
 
   const scoreColor = (v: number) => {
-    if (v >= 80) return "text-emerald-600";
+    if (v >= 80) return "text-violet-600";
     if (v >= 60) return "text-amber-600";
     return "text-red-500";
   };
 
   const scoreBg = (v: number) => {
-    if (v >= 80) return "bg-emerald-500";
+    if (v >= 80) return "bg-violet-500";
     if (v >= 60) return "bg-amber-500";
     return "bg-red-500";
   };
@@ -128,11 +128,11 @@ export function ScoreCard({ proposalId, content, grantTitle }: ScoreCardProps) {
 
           {/* Strengths & Improvements */}
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-xl border border-emerald-200/50 bg-emerald-50/30 p-3">
-              <p className="text-xs font-semibold text-emerald-700 mb-2">💪 Strengths</p>
+            <div className="rounded-xl border border-violet-200/50 bg-violet-50/30 p-3">
+              <p className="text-xs font-semibold text-violet-700 mb-2">💪 Strengths</p>
               <ul className="space-y-1">
                 {score.strengths.map((s, i) => (
-                  <li key={i} className="text-xs text-emerald-700/80 flex gap-1.5">
+                  <li key={i} className="text-xs text-violet-700/80 flex gap-1.5">
                     <span>•</span> {s}
                   </li>
                 ))}
