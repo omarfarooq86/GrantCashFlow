@@ -6,6 +6,7 @@ import { prisma } from "@/lib/db";
 // event into a typed entity; we only read the fields below.
 interface BillingEventData {
   id?: string;
+  subscriptionId?: string;
   email?: string;
   status?: string;
   customerId?: string;
@@ -39,6 +40,89 @@ function organizationIdFromCustomData(
   if (!customData) return null;
   const id = customData.organizationId ?? customData.organization_id;
   return typeof id === "string" ? id : null;
+}
+
+// Resolve which organization a Paddle subscription belongs to.
+//
+// A client can open a Paddle checkout with ANY customData it wants, so
+// `customData.organizationId` is attacker-influenced and must never be trusted
+// to silently re-map an established link or claim an arbitrary org. Rules:
+//
+//  1. An established DB link (paddleSubscriptionId -> org) wins; a conflicting
+//     customData is logged and ignored.
+//  2. For a brand-new subscription, customData is only a hint, verified two
+//     ways: the same Paddle customer must not already map to a different org,
+//     and the target org must actually be mid-checkout — status "trialing"
+//     with no paddle link yet (set by /upgrade-self just before checkout
+//     opens).
+//
+// Residual risk: an attacker who knows a victim org's id could still bind
+// their own fresh subscription to it while that org is mid-checkout. The
+// airtight fix is a server-issued checkout reference — have /upgrade-self
+// generate a nonce, persist it, pass it to Paddle as customData, and look the
+// org up by nonce here instead of trusting customData.organizationId at all.
+async function resolveOrganizationId(
+  data: BillingEventData
+): Promise<string | null> {
+  // 1. Established link wins. (subscription.* events carry the sub id as
+  //    `id`; transaction.* events carry it as `subscriptionId`.)
+  const paddleSubId = data.subscriptionId ?? data.id;
+  if (paddleSubId) {
+    const link = await prisma.subscription.findUnique({
+      where: { paddleSubscriptionId: paddleSubId },
+      select: { organizationId: true },
+    });
+    if (link) {
+      const customOrgId = organizationIdFromCustomData(data.customData);
+      if (customOrgId && customOrgId !== link.organizationId) {
+        console.warn(
+          `⚠️ Webhook: customData org ${customOrgId} conflicts with established link → ${link.organizationId}; ignoring customData`
+        );
+      }
+      return link.organizationId;
+    }
+  }
+
+  const customOrgId = organizationIdFromCustomData(data.customData);
+  if (!customOrgId) return null;
+
+  // 2a. The same Paddle customer must not already map to a different org.
+  let customerLink: { organizationId: string } | null = null;
+  if (data.customerId) {
+    customerLink = await prisma.subscription.findFirst({
+      where: { paddleCustomerId: data.customerId },
+      select: { organizationId: true },
+    });
+    if (customerLink && customerLink.organizationId !== customOrgId) {
+      console.warn(
+        `⚠️ Webhook: Paddle customer ${data.customerId} already maps to org ${customerLink.organizationId}; ignoring customData org ${customOrgId}`
+      );
+      return customerLink.organizationId;
+    }
+  }
+
+  // 2b. The org must plausibly be receiving this subscription: it's either
+  //     mid-checkout (status "trialing", no paddle link yet — set by
+  //     /upgrade-self right before checkout opened), or the Paddle customer is
+  //     already linked to it (a transaction.completed can arrive before
+  //     subscription.created, so the customer match is the reliable signal).
+  const org = await prisma.subscription.findUnique({
+    where: { organizationId: customOrgId },
+    select: { paddleSubscriptionId: true, paddleCustomerId: true, status: true },
+  });
+  const midCheckout =
+    org &&
+    org.paddleSubscriptionId === null &&
+    org.paddleCustomerId === null &&
+    org.status === "trialing";
+  if (!midCheckout && !customerLink) {
+    console.warn(
+      `⚠️ Webhook: org ${customOrgId} not expecting a new subscription (status=${org?.status ?? "missing"}); ignoring customData attribution`
+    );
+    return null;
+  }
+
+  return customOrgId;
 }
 
 export async function POST(request: Request) {
@@ -136,20 +220,12 @@ async function syncSubscription(data: BillingEventData) {
     },
   });
 
-  // 2. Find the org this subscription belongs to — from custom_data, or by
-  //    looking up the Subscription row we already linked to this Paddle sub.
-  let orgId = organizationIdFromCustomData(data.customData);
+  // 2. Find the org this subscription belongs to. The DB link is the trust
+  //    anchor; customData is only a hint for brand-new subscriptions (see
+  //    resolveOrganizationId for the full rules).
+  const orgId = await resolveOrganizationId(data);
   if (!orgId) {
-    const link = await prisma.subscription.findUnique({
-      where: { paddleSubscriptionId: data.id },
-      select: { organizationId: true },
-    });
-    orgId = link?.organizationId ?? null;
-  }
-  if (!orgId) {
-    // Can't attribute the subscription yet — the checkout page sets customData,
-    // so this only happens for older subscriptions created before that shipped.
-    console.warn(`⚠️ No org for Paddle subscription ${data.id} — custom_data missing`);
+    console.warn(`⚠️ No org for Paddle subscription ${data.id} — unattributable`);
     return;
   }
 
@@ -185,7 +261,9 @@ async function syncSubscription(data: BillingEventData) {
 // transaction.completed — first successful payment. Confirms the trial: flip
 // the optimistic "trialing" row to "active" and clear the trial end date.
 async function handleTransactionCompleted(data: BillingEventData) {
-  const orgId = organizationIdFromCustomData(data.customData);
+  // Same attribution rules as syncSubscription: resolve through an existing
+  // Paddle link when one exists, and verify customData for new ones.
+  const orgId = await resolveOrganizationId(data);
   if (!orgId) return;
 
   const sub = await prisma.subscription.findUnique({ where: { organizationId: orgId } });
