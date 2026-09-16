@@ -1,3 +1,5 @@
+import { LegalLinks } from "@/components/legal-links";
+import { BusinessDetails } from "@/components/business-details";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { auth } from "@/lib/auth";
@@ -43,7 +45,7 @@ export default async function MarketingLayout({ children }: { children: React.Re
           </div>
           <p className="text-sm text-foreground/50">&copy; {new Date().getFullYear()} GrantCashFlow.</p>
         </div>
-      </footer>
+      <div className="mx-auto mt-8 max-w-3xl"><LegalLinks /><div className="mt-8"><BusinessDetails /></div></div></footer>
     </div>
   );
 }

@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Save, CreditCard, Settings } from "lucide-react";
-import { usePaddle } from "@/components/providers/paddle-provider";
+import Link from "next/link";
 import { toast } from "sonner";
 
 interface OrgData {
@@ -66,43 +66,17 @@ export default function SettingsPage() {
     finally { setIsSaving(false); }
   };
 
-  const paddle = usePaddle();
-
-  const handleUpgrade = async (plan: string) => {
-    if (!org) return;
-    const priceId = plan === "monthly"
-      ? process.env.NEXT_PUBLIC_PADDLE_MONTHLY_PRICE_ID
-      : process.env.NEXT_PUBLIC_PADDLE_YEARLY_PRICE_ID;
-
-    if (paddle && priceId) {
-      document.body.style.overflow = "hidden";
-      paddle.Checkout.open({
-        items: [{ priceId, quantity: 1 }],
-        settings: { displayMode: "overlay", variant: "one-page" },
-      });
-      const checkClosed = setInterval(() => {
-        if (!document.querySelector('[data-paddle-checkout]')) {
-          document.body.style.overflow = "";
-          clearInterval(checkClosed);
-        }
-      }, 500);
-      return;
-    }
-
-    // Fallback: direct DB upgrade
+  const [billingLoading, setBillingLoading] = useState(false);
+  const handleUpgrade = () => { window.location.href = "/checkout"; };
+  const manageBilling = async () => {
+    setBillingLoading(true);
     try {
-      const fallback = await fetch(`/api/organization/${org.id}/upgrade`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan }),
-      });
-      if (fallback.ok) {
-        toast.success(`Upgraded to ${plan}!`);
-        loadOrg();
-      } else {
-        toast.error("Checkout unavailable.");
-      }
-    } catch { toast.error("Checkout unavailable."); }
+      const response = await fetch("/api/portal", { method: "POST" });
+      const data = await response.json();
+      if (!response.ok || !data.url) throw new Error(data.error || "Billing is unavailable. Email contact@grantcashflow.com to cancel or request help.");
+      window.location.assign(data.url);
+    } catch (error) { toast.error(error instanceof Error ? error.message : "Contact contact@grantcashflow.com for billing help."); }
+    finally { setBillingLoading(false); }
   };
 
   const trialEnds = org?.subscription?.trialEndsAt ? new Date(org.subscription.trialEndsAt) : null;
@@ -148,6 +122,8 @@ export default function SettingsPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2"><CreditCard className="h-5 w-5" />Subscription</CardTitle>
           <CardDescription>Manage your plan.</CardDescription>
+          <Button variant="outline" onClick={manageBilling} disabled={billingLoading}>{billingLoading ? "Opening billing…" : "Manage Billing"}</Button>
+          <p className="text-sm leading-6">To cancel or request a refund, you can also email <a className="underline" href="mailto:contact@grantcashflow.com">contact@grantcashflow.com</a>. <Link href="/refund" className="underline">Refund &amp; cancellation policy</Link></p>
         </CardHeader>
         <CardContent>
           <div className="mb-4 flex items-center gap-3">
@@ -163,7 +139,7 @@ export default function SettingsPage() {
                   <h3 className="font-heading text-lg font-semibold">Monthly</h3>
                   <p className="mt-1 text-sm text-foreground/50">Flexible, cancel anytime</p>
                   <p className="text-3xl font-bold mt-2">$18<span className="text-sm font-normal text-foreground/40">/mo</span></p>
-                  <Button className="mt-4 w-full" onClick={() => handleUpgrade("monthly")}>Upgrade</Button>
+                  <Button className="mt-4 w-full" onClick={() => handleUpgrade()}>Upgrade</Button>
                 </CardContent>
               </Card>
               <Card className="border-2 border-primary ring-1 ring-primary/20 bg-[#4c1d95]/5">
@@ -173,7 +149,7 @@ export default function SettingsPage() {
                   <p className="mt-1 text-sm text-foreground/50">$144 billed annually</p>
                   <p className="text-3xl font-bold mt-2">$12<span className="text-sm font-normal text-foreground/40">/mo</span></p>
                   <p className="text-sm font-medium text-violet-600 mt-1">Save 33%</p>
-                  <Button className="mt-4 w-full bg-gradient-to-r from-[#4c1d95] to-[#7c3aed]" onClick={() => handleUpgrade("yearly")}>Upgrade</Button>
+                  <Button className="mt-4 w-full bg-gradient-to-r from-[#4c1d95] to-[#7c3aed]" onClick={() => handleUpgrade()}>Upgrade</Button>
                 </CardContent>
               </Card>
             </div>

@@ -1,3 +1,4 @@
+import { BUSINESS } from "@/lib/business";
 export function OrganizationSchema() {
   const schema = {
     "@context": "https://schema.org",
@@ -5,7 +6,9 @@ export function OrganizationSchema() {
     name: "GrantCashFlow",
     url: "https://www.grantcashflow.com",
     description: "AI-powered grant writing platform for small nonprofits. Find grants, draft proposals with AI, and manage your pipeline — all in one place.",
-    foundingDate: "2026",
+    legalName: BUSINESS.name,
+    email: BUSINESS.email,
+    telephone: BUSINESS.phone,
   };
   return (
     <script
@@ -27,7 +30,7 @@ export function SoftwareAppSchema() {
       "@type": "Offer",
       price: "18.00",
       priceCurrency: "USD",
-      description: "Monthly subscription with 14-day free trial",
+      description: "USD 18 per month; separate card-free 14-day trial available",
     },
   };
   return (

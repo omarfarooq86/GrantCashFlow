@@ -5,7 +5,11 @@ import { sendWelcomeEmail } from "@/lib/email";
 
 export async function POST(request: Request) {
   try {
-    const { name, email, password } = await request.json();
+    const { name, email, password, acceptedTerms } = await request.json();
+
+    if (acceptedTerms !== true) {
+      return NextResponse.json({ error: "Please accept the Terms of Service before creating an account." }, { status: 400 });
+    }
 
     if (!email || !password || !name) {
       return NextResponse.json(

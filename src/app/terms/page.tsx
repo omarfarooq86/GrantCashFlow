@@ -1,3 +1,5 @@
+import { BusinessDetails } from "@/components/business-details";
+import { LegalLinks } from "@/components/legal-links";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sparkles } from "lucide-react";
@@ -6,6 +8,7 @@ import { auth } from "@/lib/auth";
 export const metadata = {
   title: "Terms of Service — GrantCashFlow AI",
   description: "Terms and conditions for using GrantCashFlow AI.",
+  alternates: { canonical: "/terms" },
 };
 
 export default async function TermsPage() {
@@ -43,15 +46,15 @@ export default async function TermsPage() {
       <main className="flex-1 mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
         <h1 className="text-3xl font-bold tracking-tight">Terms of Service</h1>
         <p className="mt-2 text-sm text-zinc-500">
-          Last updated: July 23, 2026
+          Last updated: September 15, 2026
         </p>
 
         <div className="mt-10 space-y-10 text-sm leading-7 text-zinc-700 dark:text-zinc-300">
           <section>
             <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">1. Acceptance of Terms</h2>
             <p className="mt-3">
-              By accessing or using GrantCashFlow AI (&ldquo;GrantCashFlow,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;)
-              available at grantcashflow.ai and related domains (the &ldquo;Service&rdquo;), you agree to be bound
+              GrantCashFlow is operated by omar &amp; associates LLC. By accessing or using GrantCashFlow AI (&ldquo;GrantCashFlow,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;)
+              available at www.grantcashflow.com (the &ldquo;Service&rdquo;), you agree to be bound
               by these Terms of Service (&ldquo;Terms&rdquo;). If you do not agree to these Terms, you may not
               access or use the Service.
             </p>
@@ -73,7 +76,7 @@ export default async function TermsPage() {
               <li>AI-assisted grant proposal generation based on user-provided information</li>
               <li>Grant deadline tracking and calendar management</li>
               <li>Document storage and management</li>
-              <li>Team collaboration features</li>
+              <li>Proposal editing and export</li>
             </ul>
             <p className="mt-3">
               We reserve the right to modify, suspend, or discontinue any aspect of the Service at any time
@@ -97,19 +100,20 @@ export default async function TermsPage() {
           <section>
             <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">4. Subscription and Payment</h2>
             <p className="mt-3">
-              GrantCashFlow offers both free and paid subscription plans. By selecting a paid plan, you agree to
+              GrantCashFlow offers a 14-day free trial and paid subscription plans. A card-free trial does not automatically convert into a paid subscription. By selecting a paid plan, you agree to
               pay the fees associated with that plan. Fees are billed in advance on a monthly or annual basis
-              and are non-refundable except as required by law.
+              in USD. Applicable taxes and your final total are disclosed before payment. Refunds are available under our <Link href="/refund" className="underline">Refund &amp; Cancellation Policy</Link> and applicable law.
             </p>
             <p className="mt-3">
               We may change our fees with 30 days&apos; notice. Continued use of the Service after a fee
-              change constitutes acceptance of the new fees. You may cancel your subscription at any time;
+              change constitutes acceptance of the new fees. Authorized subscriptions renew automatically at the disclosed monthly or annual interval until canceled. You may cancel through Account Settings → Manage Billing or by emailing contact@grantcashflow.com before your next renewal;
               cancellation takes effect at the end of the current billing period.
             </p>
           </section>
 
           <section>
             <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">5. AI-Generated Content</h2>
+            <p className="mt-3">You purchase software access, not a grant award, donation, application submission, or financial advice. We are not a government agency or grant-making body and do not collect or distribute grant funds. See our <Link href="/delivery" className="underline">digital delivery policy</Link> for access timing and system requirements.</p>
             <p className="mt-3">
               GrantCashFlow uses artificial intelligence (AI) to generate grant proposal drafts based on
               information you provide. You acknowledge and agree that:
@@ -218,8 +222,8 @@ export default async function TermsPage() {
             <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">14. Governing Law</h2>
             <p className="mt-3">
               These Terms shall be governed by and construed in accordance with the laws of the State of
-              Delaware, without regard to its conflict of law provisions. Any disputes arising under these
-              Terms shall be resolved exclusively in the courts located in Delaware.
+              Wyoming, without regard to its conflict of law provisions. Any disputes arising under these
+              Terms shall be resolved exclusively in the courts located in Wyoming, subject to mandatory consumer rights and jurisdiction rules that apply where you live. Nothing in these Terms excludes rights or remedies that cannot lawfully be excluded.
             </p>
           </section>
 
@@ -239,8 +243,8 @@ export default async function TermsPage() {
             </p>
             <p className="mt-2">
               Email:{" "}
-              <a href="mailto:legal@grantcashflow.ai" className="text-primary underline">
-                legal@grantcashflow.ai
+              <a href="mailto:contact@grantcashflow.com" className="text-primary underline">
+                contact@grantcashflow.com
               </a>
             </p>
           </section>
@@ -248,22 +252,7 @@ export default async function TermsPage() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t bg-zinc-50/50 px-4 py-12 dark:bg-zinc-900/50">
-        <div className="mx-auto max-w-7xl flex flex-col sm:flex-row justify-between items-center gap-4">
-          <div className="flex items-center gap-2 font-semibold">
-            <Sparkles className="h-5 w-5 text-primary" />
-            GrantCashFlow AI
-          </div>
-          <div className="flex gap-6 text-sm text-zinc-500">
-            <Link href="/privacy" className="hover:text-zinc-900 transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-zinc-900 transition-colors">Terms of Service</Link>
-            <a href="mailto:hello@grantcashflow.ai" className="hover:text-zinc-900 transition-colors">Contact</a>
-          </div>
-          <p className="text-sm text-zinc-400">
-            &copy; {new Date().getFullYear()} GrantCashFlow AI. All rights reserved.
-          </p>
-        </div>
-      </footer>
+      <footer className="border-t px-4 py-10"><LegalLinks /><div className="mx-auto mt-8 max-w-3xl"><BusinessDetails /></div></footer>
     </div>
   );
 }

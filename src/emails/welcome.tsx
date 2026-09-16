@@ -26,7 +26,7 @@ export function WelcomeEmail({ name = "there" }: WelcomeEmailProps) {
               <Column>📄 Document Vault</Column>
             </Row>
             <Row style={{ margin: "8px 0" }}>
-              <Column>👥 Team Collaboration</Column>
+              <Column>📄 Proposal Export</Column>
               <Column>📊 Proposal Scoring</Column>
             </Row>
             <Text style={text}>

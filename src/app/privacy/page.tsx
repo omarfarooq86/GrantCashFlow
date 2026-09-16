@@ -1,3 +1,5 @@
+import { BusinessDetails } from "@/components/business-details";
+import { LegalLinks } from "@/components/legal-links";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sparkles } from "lucide-react";
@@ -6,6 +8,7 @@ import { auth } from "@/lib/auth";
 export const metadata = {
   title: "Privacy Policy — GrantCashFlow AI",
   description: "How GrantCashFlow collects, uses, and protects your data.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default async function PrivacyPage() {
@@ -43,14 +46,14 @@ export default async function PrivacyPage() {
       <main className="flex-1 mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
         <h1 className="text-3xl font-bold tracking-tight">Privacy Policy</h1>
         <p className="mt-2 text-sm text-zinc-500">
-          Last updated: July 23, 2026
+          Last updated: September 15, 2026
         </p>
 
         <div className="mt-10 space-y-10 text-sm leading-7 text-zinc-700 dark:text-zinc-300">
           <section>
             <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">1. Introduction</h2>
             <p className="mt-3">
-              GrantCashFlow AI (&ldquo;GrantCashFlow,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) respects your privacy and is committed
+              omar &amp; associates LLC operates GrantCashFlow AI (&ldquo;GrantCashFlow,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) respects your privacy and is committed
               to protecting it through our compliance with this policy. This policy describes the types of
               information we may collect from you or that you may provide when you use our grant writing
               and management platform (the &ldquo;Service&rdquo;) and our practices for collecting, using,
@@ -58,8 +61,7 @@ export default async function PrivacyPage() {
             </p>
             <p className="mt-3">
               This policy applies to information we collect on the Service, in email and other electronic
-              communications between you and GrantCashFlow, and when you interact with our advertising on
-              third-party websites.
+              communications between you and GrantCashFlow, and when you use our public demo or support chat.
             </p>
           </section>
 
@@ -77,7 +79,7 @@ export default async function PrivacyPage() {
             <ul className="mt-2 list-disc pl-6 space-y-1">
               <li>Usage data: pages visited, features used, time spent, and actions taken within the Service.</li>
               <li>Device data: browser type, operating system, device type, and IP address.</li>
-              <li>Cookie data: we use essential cookies for authentication and optional analytics cookies to improve our Service.</li>
+              <li>Cookie data: we use essential cookies for authentication and analytics to understand website use. The current site uses Vercel Web Analytics. You can block cookies in your browser, but blocking essential cookies can prevent sign-in.</li>
             </ul>
           </section>
 
@@ -89,7 +91,7 @@ export default async function PrivacyPage() {
               <li>Generate personalized grant proposals using your organization&apos;s data and documents.</li>
               <li>Send administrative information, such as account updates, security alerts, and support messages.</li>
               <li>Send deadline reminders, grant match notifications, and other Service-related communications.</li>
-              <li>Analyze usage patterns to improve our AI models and user experience.</li>
+              <li>Analyze usage patterns to improve our product and user experience.</li>
               <li>Comply with legal obligations and enforce our Terms of Service.</li>
             </ul>
           </section>
@@ -98,8 +100,8 @@ export default async function PrivacyPage() {
             <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">4. How We Share Your Information</h2>
             <p className="mt-3">We do not sell your personal information. We may share your information:</p>
             <ul className="mt-2 list-disc pl-6 space-y-1">
-              <li><strong>With service providers:</strong> We use third-party services for hosting (Vercel), database storage (Supabase), email delivery (Resend), payment processing (Stripe), and AI processing. These providers only receive the data necessary to perform their functions.</li>
-              <li><strong>With AI providers:</strong> When you use our AI proposal generation, your organization information and questionnaire answers are sent to our AI provider to generate drafts. Our AI provider does not use this data to train their models.</li>
+              <li><strong>With service providers:</strong> We use third-party services for hosting (Vercel), database storage (Supabase), email delivery (Resend), payment processing through the provider identified at checkout, and AI processing (DeepSeek for proposal generation, scoring, research, and support chat). These providers only receive the data necessary to perform their functions.</li>
+              <li><strong>With AI providers:</strong> When you use our AI proposal generation, your organization information and questionnaire answers are sent to our AI provider to generate drafts. Text from supported documents and prompts may also be sent. Avoid including sensitive personal data that is not needed for your draft. Provider processing and retention are governed by the applicable service arrangements.</li>
               <li><strong>For legal reasons:</strong> We may disclose information if required by law, regulation, legal process, or governmental request.</li>
               <li><strong>With your consent:</strong> We may share information for any other purpose with your explicit consent.</li>
             </ul>
@@ -109,8 +111,7 @@ export default async function PrivacyPage() {
             <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">5. Data Security</h2>
             <p className="mt-3">
               We implement industry-standard security measures to protect your information, including
-              encryption in transit (TLS/SSL) and at rest, secure authentication protocols, and regular
-              security reviews. However, no method of electronic storage or transmission is 100% secure.
+              password hashing and access checks. However, no method of electronic storage or transmission is 100% secure.
               We cannot guarantee absolute security of your data.
             </p>
           </section>
@@ -138,8 +139,8 @@ export default async function PrivacyPage() {
             </ul>
             <p className="mt-3">
               To exercise any of these rights, please contact us at{" "}
-              <a href="mailto:privacy@grantcashflow.ai" className="text-primary underline">
-                privacy@grantcashflow.ai
+              <a href="mailto:contact@grantcashflow.com" className="text-primary underline">
+                contact@grantcashflow.com
               </a>.
             </p>
           </section>
@@ -147,7 +148,7 @@ export default async function PrivacyPage() {
           <section>
             <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">8. Children&apos;s Privacy</h2>
             <p className="mt-3">
-              Our Service is not directed to individuals under the age of 16. We do not knowingly collect
+              Our Service is not directed to individuals under the age of 18. We do not knowingly collect
               personal information from children. If you believe a child has provided us with personal
               information, please contact us and we will delete it.
             </p>
@@ -163,14 +164,19 @@ export default async function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">10. Contact Us</h2>
+            <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">10. Payment information and international processing</h2>
+            <p className="mt-3">Payment details are entered into the payment provider&apos;s checkout. We receive account, order, subscription, and transaction references to deliver access and manage billing; our application does not store full card numbers or card security codes. Paddle currently powers the existing payment integration. Where an order uses 2Checkout (Verifone), its privacy notice applies to its processing of that order.</p>
+            <p className="mt-3">Our business is registered in the United States and operates from Pakistan. Our service providers may process data in other countries. Where required, transfers must use applicable legal safeguards. Depending on your location, we process data to perform our service agreement, comply with legal obligations, support legitimate interests such as security, or act on consent where required. You may lodge a complaint with your local data protection authority.</p>
+          </section>
+          <section>
+            <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">11. Contact Us</h2>
             <p className="mt-3">
               If you have questions about this Privacy Policy, please contact us at:
             </p>
             <p className="mt-2">
               Email:{" "}
-              <a href="mailto:privacy@grantcashflow.ai" className="text-primary underline">
-                privacy@grantcashflow.ai
+              <a href="mailto:contact@grantcashflow.com" className="text-primary underline">
+                contact@grantcashflow.com
               </a>
             </p>
           </section>
@@ -178,22 +184,7 @@ export default async function PrivacyPage() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t bg-zinc-50/50 px-4 py-12 dark:bg-zinc-900/50">
-        <div className="mx-auto max-w-7xl flex flex-col sm:flex-row justify-between items-center gap-4">
-          <div className="flex items-center gap-2 font-semibold">
-            <Sparkles className="h-5 w-5 text-primary" />
-            GrantCashFlow AI
-          </div>
-          <div className="flex gap-6 text-sm text-zinc-500">
-            <Link href="/privacy" className="hover:text-zinc-900 transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-zinc-900 transition-colors">Terms of Service</Link>
-            <a href="mailto:hello@grantcashflow.ai" className="hover:text-zinc-900 transition-colors">Contact</a>
-          </div>
-          <p className="text-sm text-zinc-400">
-            &copy; {new Date().getFullYear()} GrantCashFlow AI. All rights reserved.
-          </p>
-        </div>
-      </footer>
+      <footer className="border-t px-4 py-10"><LegalLinks /><div className="mx-auto mt-8 max-w-3xl"><BusinessDetails /></div></footer>
     </div>
   );
 }

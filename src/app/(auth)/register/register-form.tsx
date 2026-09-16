@@ -18,33 +18,35 @@ export function RegisterForm() {
   const [acceptedTos, setAcceptedTos] = useState(false);
 
   const handleGoogleSignUp = async () => {
+    if (!acceptedTos) return;
     setIsLoading(true);
-    await signIn("google", { callbackUrl: "/checkout" });
+    await signIn("google", { callbackUrl: "/onboarding" });
   };
 
   const handleEmailSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!acceptedTos) return;
     setIsLoading(true);
 
     try {
       const res = await fetch("/api/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password }),
+        body: JSON.stringify({ name, email, password, acceptedTerms: acceptedTos }),
       });
 
       const data = await res.json();
 
       if (res.ok) {
         toast.success("Account created!");
-        // Auto sign in, then redirect to card checkout for trial
+        // Begin the existing card-free organization trial.
         const result = await signIn("credentials", {
           email,
           password,
           redirect: false,
         });
         if (result?.ok) {
-          window.location.href = "/checkout";
+          window.location.href = "/onboarding";
         }
       } else {
         toast.error(data.error || "Registration failed. Please try again.");
@@ -61,7 +63,7 @@ export function RegisterForm() {
       <CardContent className="pt-6 space-y-4">
         <div className="space-y-2 text-center">
           <p className="text-sm text-zinc-500">
-            Get started with your 14-day free trial. Cancel anytime.
+            Start a 14-day trial with 10 AI drafts and 10 AI scores. No card required and no automatic charge.
           </p>
         </div>
 
@@ -69,7 +71,7 @@ export function RegisterForm() {
           variant="outline"
           className="w-full"
           onClick={handleGoogleSignUp}
-          disabled={isLoading}
+          disabled={isLoading || !acceptedTos}
         >
           {isLoading ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -95,6 +97,7 @@ export function RegisterForm() {
           )}
           Continue with Google
         </Button>
+        <p className="text-xs text-zinc-500">For either signup method, accept the terms below first.</p>
 
         <div className="relative">
           <div className="absolute inset-0 flex items-center">
@@ -146,6 +149,7 @@ export function RegisterForm() {
             <input
               type="checkbox"
               id="accept-tos"
+              required
               checked={acceptedTos}
               onChange={(e) => setAcceptedTos(e.target.checked)}
               className="mt-1 h-4 w-4 rounded border-gray-300 cursor-pointer"

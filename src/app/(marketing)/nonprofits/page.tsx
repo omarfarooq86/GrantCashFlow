@@ -6,7 +6,7 @@ import { CheckCircle2, ArrowRight, Sparkles } from "lucide-react";
 export const metadata = {
   title: "AI Grant Writing for Nonprofits — GrantCashFlow",
   description:
-    "The only AI grant writing platform built specifically for small nonprofits. Find grants, write proposals with AI, manage deadlines, and collaborate with your team.",
+    "An AI grant writing platform built specifically for small nonprofits. Find grants, write proposals with AI, manage deadlines, and export drafts for review.",
 };
 
 export default function NonprofitsPage() {
@@ -42,8 +42,8 @@ export default function NonprofitsPage() {
         <div className="rounded-2xl border border-emerald-200/50 bg-emerald-50/30 p-6">
           <h3 className="font-semibold text-emerald-800 mb-3">✅ With GrantCashFlow</h3>
           <ul className="space-y-2 text-sm text-emerald-700/80">
-            <li>• AI drafts a proposal in under 2 minutes</li>
-            <li>• Calendar with automatic deadline reminders</li>
+            <li>• AI prepares drafts for your review</li>
+            <li>• Calendar with color-coded deadline tracking</li>
             <li>• All documents organized in one vault</li>
             <li>• Track every proposal from draft to award</li>
             <li>• Professional-quality proposals on a small budget</li>
@@ -57,9 +57,9 @@ export default function NonprofitsPage() {
         {[
           { title: "Find Grants", desc: "Search thousands of federal grants. AI matches opportunities to your mission and budget." },
           { title: "Write Faster", desc: "Answer 10 questions and AI drafts a complete proposal. Edit and refine in our editor." },
-          { title: "Never Miss Deadlines", desc: "Visual calendar with color-coded urgency. Email reminders before every due date." },
-          { title: "Store Everything", desc: "Upload 501(c)(3) letters, 990s, past proposals. AI reuses them in every new draft." },
-          { title: "Collaborate", desc: "Invite board members and volunteers to review. Comment, suggest, and approve in one place." },
+          { title: "Track Deadlines", desc: "Visual calendar with color-coded urgency. Review upcoming and overdue applications." },
+          { title: "Store Everything", desc: "Upload 501(c)(3) letters, 990s, past proposals. Supported text files can provide context; PDF text extraction is not yet available." },
+          { title: "Collaborate", desc: "Export drafts for colleagues to review outside the app." },
           { title: "Track Results", desc: "Know your win rate. Track every grant from draft to submitted to awarded." },
         ].map((f) => (
           <div key={f.title} className="rounded-xl border border-slate-200/60 bg-white/70 p-5">
@@ -69,17 +69,10 @@ export default function NonprofitsPage() {
         ))}
       </div>
 
-      {/* Testimonial */}
-      <div className="rounded-2xl border border-slate-200/60 bg-white/70 p-8 text-center mb-12">
-        <p className="text-lg text-foreground/60 italic max-w-lg mx-auto">
-          &ldquo;We&apos;re a 2-person nonprofit. Before GrantCashFlow, grant writing was something we&apos;d put off because it took so long. Now we apply to 5-8 grants a month. We actually enjoy the process now.&rdquo;
-        </p>
-        <p className="mt-3 font-semibold">Aisha Patel</p>
-        <p className="text-sm text-foreground/40">Co-Founder, STEM Futures Initiative</p>
-      </div>
+      <section className="mb-12 rounded-xl border p-8"><h2 className="text-xl font-semibold">Software for preparing applications</h2><p className="mt-3">AI helps prepare a draft; your organization reviews and submits it. GrantCashFlow does not issue grants or guarantee a funding outcome.</p></section>
 
       <div className="text-center">
-        <p className="text-lg text-foreground/60 mb-4">Ready to win more grants for your nonprofit?</p>
+        <p className="text-lg text-foreground/60 mb-4">Ready to prepare your next grant application?</p>
         <Link href="/register">
           <Button size="lg" className="h-12 px-8 bg-primary shadow-lg shadow-[#1E3A5F]/20">
             <Sparkles className="mr-2 h-4 w-4" />

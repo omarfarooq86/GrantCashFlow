@@ -1,3 +1,5 @@
+import { BusinessDetails } from "@/components/business-details";
+import { LegalLinks } from "@/components/legal-links";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sparkles } from "lucide-react";
@@ -6,6 +8,7 @@ import { auth } from "@/lib/auth";
 export const metadata = {
   title: "Refund Policy — GrantCashFlow",
   description: "Our cancellation and refund policy.",
+  alternates: { canonical: "/refund" },
 };
 
 export default async function RefundPage() {
@@ -26,34 +29,29 @@ export default async function RefundPage() {
 
       <main className="flex-1 mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
         <h1 className="text-3xl font-bold tracking-tight">Refund & Cancellation Policy</h1>
-        <p className="mt-2 text-sm text-zinc-500">Last updated: July 25, 2026</p>
+        <p className="mt-2 text-sm text-zinc-500">Last updated: September 15, 2026</p>
 
         <div className="mt-10 space-y-10 text-sm leading-7 text-zinc-700 dark:text-zinc-300">
           <section>
             <h2 className="text-lg font-semibold text-zinc-900">1. Free Trial</h2>
             <p className="mt-3">
-              All plans include a 14-day free trial. You will not be charged during the trial period.
-              You may cancel anytime during the trial at no cost. Your card is authorized at signup
-              but not charged until the trial ends.
+              A 14-day free trial is available without a payment card. No payment is collected for this trial, and it does not automatically become a paid subscription. If you choose to authorize a paid subscription, review its start date, renewal terms, and any trial offer at checkout before confirming.
             </p>
           </section>
 
           <section>
             <h2 className="text-lg font-semibold text-zinc-900">2. Subscription Billing</h2>
             <p className="mt-3">
-              After your trial, your selected plan (Monthly at $18/mo or Yearly at $144/year) will
-              auto-renew. You will be billed at the start of each billing period. All payments are
-              processed securely by Paddle, our payment partner.
+              When you authorize a subscription, the Monthly plan costs USD $18 per month and the Yearly plan costs USD $144 per year, plus applicable taxes disclosed at checkout. Subscriptions renew at the start of each billing period until canceled. The payment provider and any applicable payment terms are identified at checkout and on your receipt.
             </p>
           </section>
 
           <section>
             <h2 className="text-lg font-semibold text-zinc-900">3. Cancellation</h2>
             <p className="mt-3">
-              You may cancel your subscription at any time from your Account Settings. Cancellation
+              You may cancel your subscription at any time from Account Settings → Manage Billing or by emailing contact@grantcashflow.com before the next renewal. If the billing portal is unavailable, email us with your account email and request to stop renewal. Cancellation
               takes effect at the end of your current billing period — you will continue to have
-              full access until that date. We do not offer partial-month refunds after a billing
-              period has started.
+              full access until that date. Except for the refund cases below, applicable payment-provider terms, or rights required by law, we do not offer prorated refunds for unused time. Canceling a subscription stops future renewal; requesting account deletion is a separate action.
             </p>
           </section>
 
@@ -65,7 +63,8 @@ export default async function RefundPage() {
             <ul className="mt-2 list-disc pl-6 space-y-1">
               <li><strong>Accidental renewal:</strong> If you forgot to cancel and were charged within the last 7 days, contact us for a refund of your most recent payment.</li>
               <li><strong>Service unavailability:</strong> If GrantCashFlow is unavailable for more than 48 continuous hours due to our systems, you may request a prorated refund for the downtime period.</li>
-              <li><strong>Duplicate charges:</strong> If you were charged twice for the same period, we'll refund the duplicate immediately.</li>
+              <li><strong>Non-delivery:</strong> If a successful payment does not result in access to the purchased service and we cannot resolve it, request a refund.</li>
+              <li><strong>Duplicate charges:</strong> If you were charged twice for the same period, we will refund the duplicate charge.</li>
             </ul>
             <p className="mt-3">
               Refund requests are reviewed within 3 business days. Approved refunds are processed
@@ -77,11 +76,11 @@ export default async function RefundPage() {
             <h2 className="text-lg font-semibold text-zinc-900">5. How to Request a Refund</h2>
             <p className="mt-3">
               Email us at{" "}
-              <a href="mailto:refunds@grantcashflow.com" className="text-primary underline">
-                refunds@grantcashflow.com
+              <a href="mailto:contact@grantcashflow.com" className="text-primary underline">
+                contact@grantcashflow.com
               </a>{" "}
               with your account email and the reason for your refund request. Include the date and
-              amount of the charge if possible. We respond within 3 business days.
+              amount of the charge and order reference if available. Do not include your password or full payment-card details. We respond within 3 business days.
             </p>
           </section>
 
@@ -95,28 +94,22 @@ export default async function RefundPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-zinc-900">7. Contact</h2>
+            <h2 className="text-lg font-semibold text-zinc-900">7. Your statutory rights</h2>
+            <p className="mt-3">This policy does not limit mandatory rights under applicable consumer law, including any applicable withdrawal rights. If your order is processed by 2Checkout, its applicable shopper terms and refund policy also apply to that order; nothing here restricts rights it provides. You can contact the payment provider named on your receipt directly for order assistance.</p>
+          </section>
+          <section>
+            <h2 className="text-lg font-semibold text-zinc-900">8. Contact</h2>
             <p className="mt-3">
               Questions about this policy? Contact us at{" "}
-              <a href="mailto:refunds@grantcashflow.com" className="text-primary underline">
-                refunds@grantcashflow.com
+              <a href="mailto:contact@grantcashflow.com" className="text-primary underline">
+                contact@grantcashflow.com
               </a>.
             </p>
           </section>
         </div>
       </main>
 
-      <footer className="border-t bg-white/40 px-4 py-12">
-        <div className="mx-auto max-w-7xl flex flex-col sm:flex-row justify-between items-center gap-4">
-          <div className="flex items-center gap-2 font-semibold"><Sparkles className="h-5 w-5 text-primary" /> GrantCashFlow</div>
-          <div className="flex gap-6 text-sm text-zinc-500">
-            <Link href="/refund" className="hover:text-zinc-900">Refund Policy</Link>
-            <Link href="/privacy" className="hover:text-zinc-900">Privacy</Link>
-            <Link href="/terms" className="hover:text-zinc-900">Terms</Link>
-          </div>
-          <p className="text-sm text-zinc-400">&copy; {new Date().getFullYear()} GrantCashFlow.</p>
-        </div>
-      </footer>
+      <footer className="border-t px-4 py-10"><LegalLinks /><div className="mx-auto mt-8 max-w-3xl"><BusinessDetails /></div></footer>
     </div>
   );
 }

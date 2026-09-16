@@ -1,124 +1,41 @@
 "use client";
-
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Loader2, Shield, CreditCard, CheckCircle2, Sparkles } from "lucide-react";
 import { usePaddle } from "@/components/providers/paddle-provider";
-
+import { PurchaseInformation } from "@/components/purchase-information";
+import { LegalLinks } from "@/components/legal-links";
 export default function CheckoutPage() {
   const paddle = usePaddle();
-  const [plan, setPlan] = useState<"monthly" | "yearly" | null>(null);
+  const [accepted, setAccepted] = useState(false);
   const [opening, setOpening] = useState(false);
-
-  const monthlyId = process.env.NEXT_PUBLIC_PADDLE_MONTHLY_PRICE_ID;
-  const yearlyId = process.env.NEXT_PUBLIC_PADDLE_YEARLY_PRICE_ID;
-
-  useEffect(() => {
-    if (paddle && plan) {
-      const priceId = plan === "monthly" ? monthlyId : yearlyId;
-      if (!priceId) return;
-      // Save plan choice to the database immediately (don't wait for the
-      // webhook) and grab the org ID so we can pass it to Paddle as customData.
-      // Paddle echoes customData back in webhook events, which is how the
-      // webhook knows which organization a subscription belongs to.
-      (async () => {
-        let organizationId: string | null = null;
-        try {
-          const res = await fetch("/api/organization/upgrade-self", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ plan }),
-          });
-          const data = await res.json();
-          organizationId = data.organizationId || null;
-        } catch {}
-        setOpening(true);
-        document.body.style.overflow = "hidden";
-        paddle.Checkout.open({
-          items: [{ priceId, quantity: 1 }],
-          customData: organizationId ? { organizationId } : undefined,
-          settings: {
-            displayMode: "overlay",
-            variant: "one-page",
-            allowLogout: false,
-            successUrl: `${window.location.origin}/onboarding`,
-          },
-        });
-        const checkClosed = setInterval(() => {
-          if (!document.querySelector("[data-paddle-checkout]")) {
-            document.body.style.overflow = "";
-            clearInterval(checkClosed);
-            setOpening(false);
-          }
-        }, 500);
-      })();
-    }
-  }, [paddle, plan, monthlyId, yearlyId]);
-
-  if (plan) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f8f7fc] px-4">
-        <div className="max-w-md w-full text-center">
-          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-violet-600 shadow-xl shadow-primary/20">
-            <Loader2 className="h-8 w-8 animate-spin text-white" />
-          </div>
-          <h1 className="font-heading text-2xl font-bold">Opening checkout...</h1>
-          <p className="mt-2 text-sm text-foreground/70">
-            {plan === "monthly" ? "$18/month" : "$12/month"} — 14-day free trial
-          </p>
-          <Button className="mt-6" variant="outline" onClick={() => setPlan(null)}>Go back</Button>
-        </div>
-      </div>
-    );
+  const [error, setError] = useState("");
+  async function openCheckout(plan: "monthly" | "yearly") {
+    if (!accepted || opening) return;
+    const priceId = plan === "monthly" ? process.env.NEXT_PUBLIC_PADDLE_MONTHLY_PRICE_ID : process.env.NEXT_PUBLIC_PADDLE_YEARLY_PRICE_ID;
+    if (!paddle || !priceId) { setError("Online checkout is currently unavailable. Continue your trial or contact contact@grantcashflow.com for help."); return; }
+    setOpening(true); setError("");
+    try {
+      const res = await fetch("/api/organization");
+      if (!res.ok) throw new Error("Please sign in before choosing a subscription.");
+      const { organization } = await res.json();
+      if (!organization?.id) throw new Error("Please finish organization setup before choosing a subscription.");
+      paddle.Checkout.open({items: [{priceId, quantity: 1}], customData: {organizationId: organization.id}, settings: {displayMode: "overlay", variant: "one-page", allowLogout: false, successUrl: window.location.origin + "/dashboard"}});
+    } catch (err) { setError(err instanceof Error ? err.message : "Could not open checkout. Please try again or contact support."); }
+    finally { setOpening(false); }
   }
-
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-[#f8f7fc] to-white px-4">
-      <div className="max-w-lg w-full">
-        <div className="text-center mb-8">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-violet-600 shadow-xl shadow-primary/20">
-            <Sparkles className="h-7 w-7 text-white" />
-          </div>
-          <h1 className="font-heading text-2xl font-bold tracking-tight">Choose Your Plan</h1>
-          <p className="mt-2 text-sm text-foreground/70">
-            Select a plan to start your 14-day free trial. Cancel anytime.
-          </p>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          {/* Monthly */}
-          <div className="group rounded-2xl border border-violet-100/50 bg-white p-6 text-center transition-all hover:shadow-lg hover:border-primary/20 cursor-pointer" onClick={() => setPlan("monthly")}>
-            <h3 className="font-heading text-lg font-bold">Monthly</h3>
-            <p className="mt-1 text-xs text-foreground/50">Flexible, cancel anytime</p>
-            <div className="mt-4"><span className="font-heading text-4xl font-extrabold">$18</span><span className="text-foreground/50">/mo</span></div>
-            <p className="mt-3 text-xs text-violet-600 font-medium">14-day free trial</p>
-            <Button className="mt-5 w-full" variant="outline" onClick={(e) => { e.stopPropagation(); setPlan("monthly"); }}>
-              <CreditCard className="mr-2 h-4 w-4" /> Select
-            </Button>
-          </div>
-
-          {/* Yearly */}
-          <div className="group relative rounded-2xl border-2 border-primary bg-gradient-to-b from-white to-violet-50/20 p-6 text-center transition-all hover:shadow-xl hover:shadow-primary/10 cursor-pointer scale-[1.03]" onClick={() => setPlan("yearly")}>
-            <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-primary to-violet-600 text-white shadow-lg px-3 py-1 text-xs font-bold">Save 33%</Badge>
-            <h3 className="font-heading text-lg font-bold">Yearly</h3>
-            <p className="mt-1 text-xs text-foreground/50">$144/year — best value</p>
-            <div className="mt-4"><span className="font-heading text-4xl font-extrabold">$12</span><span className="text-foreground/50">/mo</span></div>
-            <p className="mt-3 text-xs text-violet-600 font-medium">14-day free trial · Save $72/year</p>
-            <Button className="mt-5 w-full bg-gradient-to-r from-primary to-violet-600 shadow-md shadow-primary/20" onClick={(e) => { e.stopPropagation(); setPlan("yearly"); }}>
-              <CreditCard className="mr-2 h-4 w-4" /> Select
-            </Button>
-          </div>
-        </div>
-
-        <div className="mt-6 text-center">
-          <div className="inline-flex items-center gap-2 text-xs text-violet-700 bg-violet-50 rounded-xl py-2 px-4">
-            <Shield className="h-3.5 w-3.5" />
-            Cancel anytime before trial ends — no charge
-          </div>
-        </div>
-      </div>
+  return <main className="mx-auto w-full max-w-4xl px-4 py-12 sm:px-6">
+    <Link href="/" className="font-heading text-xl font-bold text-primary">GrantCashFlow</Link>
+    <h1 className="mt-10 font-heading text-3xl font-bold">Choose a subscription</h1>
+    <p className="mt-3 leading-7">Software provided by omar &amp; associates LLC. Review the price, taxes, payment provider, and first charge date at checkout before confirming your order.</p>
+    <PurchaseInformation />
+    <label className="my-8 flex items-start gap-3 text-sm leading-6"><input type="checkbox" className="mt-1 h-4 w-4 shrink-0" checked={accepted} onChange={e => setAccepted(e.target.checked)} /><span>I agree to the <Link className="underline" href="/terms">Terms of Service</Link>, acknowledge the <Link className="underline" href="/privacy">Privacy Policy</Link> and <Link className="underline" href="/refund">Refund &amp; Cancellation Policy</Link>, and understand that a subscription renews until canceled. I will review the final charge and renewal details before authorizing payment.</span></label>
+    <div className="grid gap-6 sm:grid-cols-2">
+      <section className="rounded-xl border p-6"><h2 className="text-xl font-semibold">Monthly</h2><p className="my-4">USD $18 per month, plus applicable tax.</p><Button disabled={!accepted || opening} onClick={() => openCheckout("monthly")}>Continue with Monthly</Button></section>
+      <section className="rounded-xl border p-6"><h2 className="text-xl font-semibold">Yearly</h2><p className="my-4">USD $144 per year, plus applicable tax.</p><Button disabled={!accepted || opening} onClick={() => openCheckout("yearly")}>Continue with Yearly</Button></section>
     </div>
-  );
+    {error && <p role="alert" className="mt-6 rounded-lg border border-red-200 p-4 text-sm text-red-800">{error}</p>}
+    <p className="my-8 text-sm"><Link href="/onboarding" className="underline">Set up your organization</Link>{" · "}<Link href="/dashboard" className="underline">Return to dashboard</Link>{" · "}<Link href="/contact" className="underline">Contact support</Link></p>
+    <LegalLinks />
+  </main>;
 }

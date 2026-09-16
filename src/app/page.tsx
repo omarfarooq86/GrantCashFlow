@@ -1,9 +1,11 @@
+import { PurchaseInformation } from "@/components/purchase-information";
+import { LegalLinks } from "@/components/legal-links";
+import { BusinessDetails } from "@/components/business-details";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { auth } from "@/lib/auth";
-import { ArrowRight, Sparkles, CheckCircle2, Star, Search, PenTool, TrendingUp, Calendar, FileText, DollarSign, Users, Download } from "lucide-react";
-import { AnimatedCounter } from "./animated-counter";
+import { ArrowRight, Sparkles, CheckCircle2, Search, PenTool, TrendingUp, Calendar, FileText, DollarSign, Users, Download } from "lucide-react";
 import { FAQList } from "./faq-list";
 import { MobileNav } from "@/components/mobile-nav";
 import { FAQSchema } from "@/components/seo/schema";
@@ -15,7 +17,7 @@ export default async function LandingPage() {
     { q: "How does the AI write proposals?", a: "Our AI uses your organization's profile, uploaded documents, and your answers to 10 simple questions to generate a complete, professional grant proposal draft. You review, edit, and refine before submitting." },
     { q: "Is there a free trial?", a: "Yes! 14-day free trial. You get 10 AI proposal drafts and 10 AI scores during your trial — enough to write several real applications." },
     { q: "Which grants can I find?", a: "We connect directly to Grants.gov for live federal grant listings. We also include curated foundation and corporate grant opportunities." },
-    { q: "Can my team collaborate?", a: "Yes! Invite board members and co-writers. They can review proposals, leave comments, and suggest edits — all inside GrantCashFlow." },
+    { q: "Can my team collaborate?", a: "You can export drafts to share with colleagues for review. In-app invitations, comments, and approval workflows are not currently included." },
     { q: "Does GrantCashFlow submit proposals for me?", a: "No — and that's intentional. Every grant requires an authorized organizational representative to sign and submit through the funder's official portal. We help you write and track, but submission is done by you." },
     { q: "What's the difference between monthly and yearly?", a: "Monthly is $18/month. Yearly is $12/month billed annually ($144/year). Save 33% with yearly. Both include all features." },
   ];
@@ -70,7 +72,7 @@ export default async function LandingPage() {
               AI that writes
               <br />
               <span className="bg-gradient-to-r from-primary via-violet-500 to-indigo-600 bg-clip-text text-transparent">
-                winning grants
+                grant proposal drafts
               </span>
             </h1>
             <p className="mx-auto mt-8 max-w-xl text-[17px] leading-relaxed text-foreground/70 sm:text-lg">
@@ -101,14 +103,14 @@ export default async function LandingPage() {
             <p className="text-center text-sm font-semibold uppercase tracking-[0.2em] text-primary/40 mb-8">Grant writing, accelerated</p>
             <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 text-center">
               {[
-                { n: 2400, label: "Active Grants Indexed", suffix: "+" },
-                { n: 2, label: "Minutes to Create a Draft" },
+                { n: 10, label: "AI Drafts in Your Trial" },
+                { n: 10, label: "AI Scores in Your Trial" },
                 { n: 14, label: "Day Free Trial" },
                 { n: 18, label: "per Month", prefix: "$" },
               ].map((stat) => (
                 <div key={stat.label} className="group">
                   <p className="font-heading text-3xl font-bold text-primary sm:text-4xl tabular-nums group-hover:scale-105 transition-transform">
-                    {stat.prefix || ""}{stat.n.toLocaleString()}{stat.suffix || ""}
+                    {stat.prefix || ""}{stat.n.toLocaleString()}
                   </p>
                   <p className="mt-1 text-sm text-foreground/70">{stat.label}</p>
                 </div>
@@ -133,16 +135,16 @@ export default async function LandingPage() {
                 </div>
                 <h3 className="font-heading text-xl font-bold">AI Proposal Writer</h3>
                 <p className="mt-3 text-sm leading-relaxed text-foreground/60">
-                  Answer 10 simple questions. Our AI generates a complete, professional grant proposal draft using your organization's documents — 501(c)(3), 990s, past proposals, and budgets. Review, edit, and refine before submitting. Saves 15+ hours per application.
+                  Answer 10 simple questions. Our AI generates a complete, professional grant proposal draft using your organization's documents — 501(c)(3), 990s, past proposals, and budgets. Review, edit, and refine before submitting. AI drafts require human review; funding is not guaranteed.
                 </p>
                 <Link href="/register" className="mt-6 inline-flex items-center text-sm font-semibold text-primary hover:underline">Try it free <ArrowRight className="ml-1.5 h-3.5 w-3.5" /></Link>
               </div>
               {[
                 { icon: Search, title: "AI Grant Discovery", desc: "Search thousands of federal grants live. Filter by category, funder, and amount." },
                 { icon: TrendingUp, title: "AI Proposal Scoring", desc: "Get scores on clarity, completeness, and competitiveness with actionable feedback." },
-                { icon: Calendar, title: "Deadline Calendar", desc: "Overdue, upcoming, and unscheduled views. Color-coded urgency. Email reminders." },
-                { icon: FileText, title: "Document Vault", desc: "Upload 501(c)(3), 990s, budgets. AI reads them and reuses info in every proposal." },
-                { icon: Users, title: "Team Collaboration", desc: "Invite board members to review. Comment, suggest edits, approve — all in one place." },
+                { icon: Calendar, title: "Deadline Calendar", desc: "Overdue, upcoming, and unscheduled views with color-coded urgency." },
+                { icon: FileText, title: "Document Vault", desc: "Organize your documents and provide supported text files for AI context. PDF text extraction is not yet available." },
+                { icon: Download, title: "Proposal Export", desc: "Download DOCX drafts or use browser print-to-PDF to share your proposal for review." },
               ].map((f) => (
                 <div key={f.title} className="group rounded-2xl border border-violet-100/50 bg-white p-7 transition-all duration-300 hover:border-primary/20 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-0.5">
                   <div className="mb-5 text-primary/60 group-hover:text-primary group-hover:scale-110 transition-all duration-300">
@@ -168,7 +170,7 @@ export default async function LandingPage() {
                 { step: "1", title: "Set Up Profile", desc: "Tell us about your nonprofit — mission, programs, budget. 5 minutes." },
                 { step: "2", title: "Discover Grants", desc: "AI matches you with grants from our live federal database." },
                 { step: "3", title: "AI Writes Draft", desc: "Answer 10 questions. AI generates a complete proposal using your org's data." },
-                { step: "4", title: "Review & Submit", desc: "Polish in our editor, invite colleagues, export, and submit to the funder." },
+                { step: "4", title: "Review & Submit", desc: "Polish in our editor, export for review, and submit through the funder." },
               ].map((item) => (
                 <div key={item.step} className="text-center group">
                   <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-violet-600 text-xl font-bold text-white shadow-lg shadow-primary/20 group-hover:shadow-xl group-hover:shadow-primary/30 group-hover:scale-105 transition-all duration-300">{item.step}</div>
@@ -215,7 +217,7 @@ export default async function LandingPage() {
                 <p className="mt-1 text-sm text-foreground/70">Flexible, cancel anytime</p>
                 <div className="mt-5"><span className="font-heading text-6xl font-extrabold">$18</span><span className="text-foreground/50 text-lg">/mo</span></div>
                 <ul className="mt-8 space-y-3 text-left">
-                  {["100 AI proposal drafts/month","100 AI scores/month","Advanced grant matching","Deadline calendar + alerts","Unlimited document storage","Budget builder","Team collaboration","Export to PDF + DOCX","Email support"].map((f) => (
+                  {["100 AI proposal drafts per 30 days","100 AI scores per 30 days","Advanced grant matching","Deadline calendar","Document organization","Export to PDF + DOCX","Email support"].map((f) => (
                     <li key={f} className="flex items-start gap-2 text-sm text-foreground/70"><CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-500" />{f}</li>
                   ))}
                 </ul>
@@ -228,7 +230,7 @@ export default async function LandingPage() {
                 <div className="mt-5"><span className="font-heading text-6xl font-extrabold">$12</span><span className="text-foreground/50 text-lg">/mo</span></div>
                 <p className="mt-2 text-sm font-semibold text-emerald-600">Billed annually</p>
                 <ul className="mt-8 space-y-3 text-left">
-                  {["150 AI proposal drafts/month","150 AI scores/month","Everything in Monthly","Priority support","Early access to new features"].map((f) => (
+                  {["100 AI proposal drafts per 30 days","100 AI scores per 30 days","Everything in Monthly","Annual billing","Email support"].map((f) => (
                     <li key={f} className="flex items-start gap-2 text-sm text-foreground/70"><CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-500" />{f}</li>
                   ))}
                 </ul>
@@ -238,6 +240,7 @@ export default async function LandingPage() {
           </div>
         </section>
 
+        <div className="px-4 pb-12"><PurchaseInformation /></div>
         {/* FAQ */}
         <section id="faq" className="px-4 py-28">
           <FAQSchema faqs={faqs} />
@@ -253,7 +256,7 @@ export default async function LandingPage() {
         {/* Final CTA */}
         <section className="border-t border-violet-100/50 bg-gradient-to-b from-violet-50/30 to-white px-4 py-28">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-heading text-4xl font-extrabold tracking-tight sm:text-5xl">Ready to win more grants?</h2>
+            <h2 className="font-heading text-4xl font-extrabold tracking-tight sm:text-5xl">Ready to prepare your next proposal?</h2>
             <p className="mt-4 text-lg text-foreground/70">Start your 14-day free trial. No credit card required.</p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/register"><Button size="lg" className="h-12 px-8 bg-gradient-to-r from-primary to-violet-600 shadow-xl shadow-primary/20 hover:shadow-2xl hover:shadow-primary/30 transition-all text-base">Start Free Trial <ArrowRight className="ml-2 h-4 w-4" /></Button></Link>
@@ -293,7 +296,7 @@ export default async function LandingPage() {
           <div className="mx-auto max-w-7xl mt-10 pt-6 border-t border-violet-100/30 text-center">
             <p className="text-sm text-foreground/40">&copy; {new Date().getFullYear()} GrantCashFlow.</p>
           </div>
-        </footer>
+        <div className="mx-auto mt-8 max-w-3xl"><LegalLinks /><div className="mt-8"><BusinessDetails /></div></div></footer>
       </main>
     </div>
   );

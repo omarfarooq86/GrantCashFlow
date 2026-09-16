@@ -16,16 +16,22 @@ GrantCashFlow is an AI-powered platform that helps small nonprofits find grants,
 - AI Grant Discovery: Search thousands of federal grants live
 - AI Proposal Writer: Answer 10 questions, get a complete draft in minutes
 - AI Proposal Scoring: Get clarity, completeness, and competitiveness scores
-- Deadline Calendar: Color-coded urgency with email reminders
-- Document Vault: AI reads your 501(c)(3), 990s, and past proposals
-- Budget Builder: Auto-calculations inside every proposal
-- Team Collaboration: Invite board members to review and comment
+- Deadline Calendar: Color-coded deadline tracking
+- Document Vault: Supported text files provide AI context; PDF text extraction is not currently available
+- Review workflow: Export drafts to share with colleagues outside the app
 - Export to PDF + DOCX: One-click professional exports
 
 ## Pricing
-- Monthly: $18/month — 100 AI drafts, 100 AI scores, all features
-- Yearly: $12/month ($144/year) — 150 AI drafts, 150 AI scores, priority support
-- 14-day free trial on both plans
+- Monthly: $18/month — 100 AI drafts and 100 AI scores per 30-day usage period
+- Yearly: $12/month ($144/year) — 100 AI drafts and 100 AI scores per 30-day usage period, email support
+- Separate card-free 14-day trial: 10 drafts and 10 scores; no automatic charge
+- Prices are USD, plus applicable taxes disclosed before payment
+- Operator: omar & associates LLC
+- Contact: https://www.grantcashflow.com/contact
+- Terms: https://www.grantcashflow.com/terms
+- Privacy: https://www.grantcashflow.com/privacy
+- Refund and cancellation: https://www.grantcashflow.com/refund
+- Digital delivery: https://www.grantcashflow.com/delivery
 
 ## Target Audience
 Small nonprofits (under $2M annual budget) that need to find, write, and manage grants without a dedicated grant writer.

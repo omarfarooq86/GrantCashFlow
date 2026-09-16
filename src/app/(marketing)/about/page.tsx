@@ -1,3 +1,4 @@
+import { BusinessDetails } from "@/components/business-details";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -26,6 +27,7 @@ export default function AboutPage() {
         </p>
       </div>
 
+      <section className="mb-10"><BusinessDetails /><p className="mt-4 leading-7">We sell software subscriptions for preparing and managing grant applications. We do not provide grants, collect donations, or guarantee funding. Customers review and submit their own applications.</p></section>
       {/* Mission */}
       <div className="rounded-2xl border border-violet-200/30 bg-white p-8 mb-8">
         <h2 className="font-display text-2xl font-bold mb-4">Our Mission</h2>
@@ -80,7 +82,7 @@ export default function AboutPage() {
             },
             {
               title: "Complete workflow, not just writing",
-              desc: "Unlike tools that only help with drafting, GrantCashFlow covers discovery, writing, scoring, calendar management, document storage, and collaboration.",
+              desc: "Unlike tools that only help with drafting, GrantCashFlow covers discovery, writing, scoring, calendar management, document organization, and export.",
             },
             {
               title: "Transparent, affordable pricing",
@@ -88,7 +90,7 @@ export default function AboutPage() {
             },
             {
               title: "AI that learns from your organization",
-              desc: "Our AI reads your past proposals, 990 forms, and organizational documents to write more personalized, higher-quality drafts over time.",
+              desc: "Our AI uses your organization profile, answers, and supported text documents to personalize drafts. PDF text extraction is not currently available.",
             },
           ].map((item) => (
             <div key={item.title} className="border-l-2 border-primary/30 pl-4">

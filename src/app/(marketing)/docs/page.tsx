@@ -5,7 +5,7 @@ import { FileText, Search, Calendar, Upload, Users, BarChart3, MessageCircle } f
 
 export const metadata = {
   title: "Documentation — GrantCashFlow AI",
-  description: "Learn how to use GrantCashFlow for grant discovery, AI proposal writing, deadline tracking, and team collaboration.",
+  description: "Learn how to use GrantCashFlow for grant discovery, AI proposal writing, deadline tracking, and proposal export.",
 };
 
 const sections = [
@@ -18,14 +18,14 @@ const sections = [
   {
     icon: FileText,
     title: "Writing Proposals with AI",
-    desc: "Our AI generates complete grant proposals from your answers to a simple questionnaire. Powered by advanced language models trained on successful grant applications.",
-    items: ["Click 'New Proposal' or 'Start Proposal' on a grant", "Answer 10 questions about your program", "AI generates a complete draft in ~30 seconds", "Review, edit, and refine in the built-in editor", "Use 'Score My Proposal' to get AI feedback on quality"],
+    desc: "Our AI generates complete grant proposals from your answers to a simple questionnaire. Review AI-generated content for accuracy before use.",
+    items: ["Click 'New Proposal' or 'Start Proposal' on a grant", "Answer 10 questions about your program", "AI generates a draft; processing time varies", "Review, edit, and refine in the built-in editor", "Use 'Score My Proposal' to get AI feedback on quality"],
   },
   {
     icon: Upload,
     title: "Document Vault",
-    desc: "Upload your nonprofit's key documents. GrantCashFlow's AI reads them to write better, more personalized proposals.",
-    items: ["Upload 501(c)(3) letter, Form 990, past proposals, budgets", "AI automatically references your docs in new proposals", "Documents are encrypted and only accessible to your team", "Delete or replace documents anytime"],
+    desc: "Organize documents and supply supported text files for proposal context. PDF text extraction is not currently available.",
+    items: ["Upload 501(c)(3) letter, Form 990, past proposals, budgets", "AI automatically references your docs in new proposals", "Document access is restricted to your organization", "Delete or replace documents anytime"],
   },
   {
     icon: Calendar,
@@ -35,15 +35,15 @@ const sections = [
   },
   {
     icon: Users,
-    title: "Team Collaboration",
-    desc: "Invite board members and co-writers to review and improve proposals together.",
-    items: ["Share proposals with team members", "Leave comments and suggestions", "Track changes and versions", "Set approval workflows"],
+    title: "Sharing for Review",
+    desc: "Export your draft and share it with colleagues using your own communication tools.",
+    items: ["Download DOCX or print to PDF", "Share the exported file for review", "Apply feedback in the proposal editor", "In-app invitations and comments are not currently included"],
   },
   {
     icon: MessageCircle,
     title: "Getting Help",
     desc: "We're here to support your grant writing journey.",
-    items: ["Email support for all paid plans", "Priority support for Professional and Organization tiers", "Check our blog for grant writing tips and guides", "Try the free demo at /demo to see AI in action"],
+    items: ["Email support for all paid plans", "Contact contact@grantcashflow.com for billing and support", "Check our blog for grant writing tips and guides", "Try the free demo at /demo to see AI in action"],
   },
 ];
 

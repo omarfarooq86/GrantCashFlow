@@ -174,7 +174,7 @@ AI excels at tasks that involve processing large amounts of information quickly:
 - **Grant matching:** AI scans hundreds of funding opportunities and matches them to your nonprofit's mission, programs, and eligibility criteria — saving hours of manual searching.
 - **First-draft writing:** AI generates complete proposal sections from your answers to simple questions about your program, budget, and goals. A process that used to take 20-40 hours can now start with an 80% complete draft in minutes.
 - **Scoring and feedback:** AI evaluates your proposals for clarity, completeness, and competitiveness before you submit — catching gaps you might miss.
-- **Document analysis:** AI reads your past proposals, 990 tax forms, and organizational documents to extract and reuse relevant information in every new application.
+- **Document analysis:** AI can use supported text documents for context. PDF text extraction is not currently available.
 
 ## What AI Cannot Do
 

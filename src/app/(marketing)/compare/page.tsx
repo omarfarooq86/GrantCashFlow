@@ -14,8 +14,8 @@ const rows = [
   { feature: "Grant Discovery", grantcashflow: "✅ Grants.gov (live) + foundation samples", grantcopilot: "✅ Grants.gov only", winner: "grantcashflow" },
   { feature: "Proposal Scoring", grantcashflow: "✅ Clarity, completeness, competitiveness scores", grantcopilot: "✅ NIH Peer Review simulation", winner: "grantcashflow" },
   { feature: "Deadline Calendar", grantcashflow: "✅ Overdue, upcoming, unscheduled", grantcopilot: "❌ Not available", winner: "grantcashflow" },
-  { feature: "Document Vault", grantcashflow: "✅ AI reads docs for personalization", grantcopilot: "❌ Not available", winner: "grantcashflow" },
-  { feature: "Team Collaboration", grantcashflow: "✅ Invite reviewers, comments", grantcopilot: "❌ Not available", winner: "grantcashflow" },
+  { feature: "Document Vault", grantcashflow: "✅ Supported text documents; no PDF text extraction", grantcopilot: "❌ Not available", winner: "grantcashflow" },
+  { feature: "Team Collaboration", grantcashflow: "❌ In-app invitations and comments not available", grantcopilot: "Check current vendor details", winner: "tie" },
   { feature: "Status Workflow", grantcashflow: "✅ Draft→Submitted→Won/Rejected", grantcopilot: "❌ Not available", winner: "grantcashflow" },
   { feature: "Public Demo", grantcashflow: "✅ Try AI without signing up", grantcopilot: "❌ Must create account", winner: "grantcashflow" },
   { feature: "Free Trial", grantcashflow: "✅ 14 days", grantcopilot: "⚠️ 7 days", winner: "grantcashflow" },
@@ -23,7 +23,7 @@ const rows = [
   { feature: "Agency Templates", grantcashflow: "⚠️ Generic questionnaire", grantcopilot: "✅ NIH, NSF, SBIR specific", winner: "grantcopilot" },
   { feature: "Content & Blog", grantcashflow: "⚠️ New (growing)", grantcopilot: "✅ 24 articles", winner: "grantcopilot" },
   { feature: "Video Demo", grantcashflow: "❌ Coming soon", grantcopilot: "✅ Available", winner: "grantcopilot" },
-  { feature: "Documentation", grantcashflow: "❌ Coming soon", grantcopilot: "✅ Full docs site", winner: "grantcopilot" },
+  { feature: "Documentation", grantcashflow: "✅ Available at /docs", grantcopilot: "✅ Full docs site", winner: "grantcopilot" },
 ];
 
 export default function ComparePage() {
@@ -98,7 +98,7 @@ export default function ComparePage() {
       <div className="mt-12 rounded-2xl border-2 border-emerald-200 bg-emerald-50/50 p-8 text-center">
         <h2 className="font-display text-2xl font-bold text-emerald-800">🏆 Our Verdict</h2>
         <p className="mt-3 text-emerald-700 max-w-lg mx-auto leading-relaxed">
-          <strong>Choose GrantCashFlow if</strong> you&apos;re a small nonprofit that needs the complete workflow — finding grants, writing proposals, managing deadlines, and collaborating with your team — all in one place. The 14-day trial and document AI features give you more value.
+          <strong>Choose GrantCashFlow if</strong> you&apos;re a small nonprofit that needs the complete workflow — finding grants, writing proposals, managing deadlines, and exporting drafts for review — all in one place. The 14-day trial and document AI features give you more value.
         </p>
         <p className="mt-3 text-emerald-700 max-w-lg mx-auto leading-relaxed">
           <strong>Choose GrantCopilot if</strong> you primarily write NIH, NSF, or SBIR research grants and need specialized agency-specific templates. Their one-plan pricing is simpler if you don&apos;t need collaboration or tracking features.
