@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { LegalLinks } from "@/components/legal-links";
-import { BusinessDetails } from "@/components/business-details";
+import { SiteFooter } from "@/components/site-footer";
 import { PurchaseInformation } from "@/components/purchase-information";
 import { PricingClient } from "./pricing-client";
 
@@ -27,7 +26,7 @@ export default async function PricingPage() {
 
       <PricingClient />
       <PurchaseInformation />
-      <footer className="mt-12 space-y-8 border-t pt-8"><LegalLinks /><BusinessDetails /></footer>
+      <SiteFooter className="mt-12" />
     </div>
   );
 }

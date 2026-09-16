@@ -1,6 +1,5 @@
 import { PurchaseInformation } from "@/components/purchase-information";
-import { LegalLinks } from "@/components/legal-links";
-import { BusinessDetails } from "@/components/business-details";
+import { SiteFooter } from "@/components/site-footer";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -265,38 +264,8 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        {/* Footer — grouped */}
-        <footer className="border-t border-violet-100/50 bg-white/50 px-4 py-14">
-          <div className="mx-auto max-w-7xl grid gap-8 sm:grid-cols-3">
-            <div>
-              <div className="flex items-center gap-2.5 font-heading font-bold text-primary mb-3">
-                <div className="flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-primary to-violet-500"><Sparkles className="h-3.5 w-3.5 text-white" /></div>GrantCashFlow
-              </div>
-              <p className="text-sm text-foreground/40">AI grant writing for small nonprofits.</p>
-            </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-foreground/30 mb-3">Product</p>
-              <div className="flex flex-col gap-2 text-sm text-foreground/60">
-                <Link href="/blog" className="hover:text-foreground transition-colors">Blog</Link>
-                <Link href="/docs" className="hover:text-foreground transition-colors">Docs</Link>
-                <Link href="/score" className="hover:text-foreground transition-colors">Grant Readiness Quiz</Link>
-                <Link href="/demo" className="hover:text-foreground transition-colors">Live Demo</Link>
-                <Link href="/compare" className="hover:text-foreground transition-colors">vs GrantCopilot</Link>
-              </div>
-            </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-foreground/30 mb-3">Legal</p>
-              <div className="flex flex-col gap-2 text-sm text-foreground/60">
-                <Link href="/privacy" className="hover:text-foreground transition-colors">Privacy Policy</Link>
-                <Link href="/terms" className="hover:text-foreground transition-colors">Terms of Service</Link>
-                <Link href="/refund" className="hover:text-foreground transition-colors">Refund Policy</Link>
-              </div>
-            </div>
-          </div>
-          <div className="mx-auto max-w-7xl mt-10 pt-6 border-t border-violet-100/30 text-center">
-            <p className="text-sm text-foreground/40">&copy; {new Date().getFullYear()} GrantCashFlow.</p>
-          </div>
-        <div className="mx-auto mt-8 max-w-3xl"><LegalLinks /><div className="mt-8"><BusinessDetails /></div></div></footer>
+        {/* Footer */}
+        <SiteFooter />
       </main>
     </div>
   );

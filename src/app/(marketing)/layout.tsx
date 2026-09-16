@@ -1,5 +1,4 @@
-import { LegalLinks } from "@/components/legal-links";
-import { BusinessDetails } from "@/components/business-details";
+import { SiteFooter } from "@/components/site-footer";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { auth } from "@/lib/auth";
@@ -29,23 +28,7 @@ export default async function MarketingLayout({ children }: { children: React.Re
         </div>
       </header>
       <main className="flex-1 overflow-x-hidden">{children}</main>
-      <footer className="border-t border-violet-200/30 bg-white/40 px-4 py-10">
-        <div className="mx-auto max-w-7xl flex flex-col sm:flex-row justify-between items-center gap-4">
-          <div className="flex items-center gap-2.5 font-display font-semibold text-primary">
-            <div className="flex h-6 w-6 items-center justify-center rounded bg-primary">
-              <Sparkles className="h-3.5 w-3.5 text-primary-foreground" />
-            </div>
-            GrantCashFlow
-          </div>
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-foreground/60">
-            <Link href="/privacy" className="hover:text-foreground">Privacy</Link>
-            <Link href="/terms" className="hover:text-foreground">Terms</Link>
-            <Link href="/blog" className="hover:text-foreground">Blog</Link>
-            <Link href="/demo" className="hover:text-foreground">Demo</Link>
-          </div>
-          <p className="text-sm text-foreground/50">&copy; {new Date().getFullYear()} GrantCashFlow.</p>
-        </div>
-      <div className="mx-auto mt-8 max-w-3xl"><LegalLinks /><div className="mt-8"><BusinessDetails /></div></div></footer>
+      <SiteFooter />
     </div>
   );
 }

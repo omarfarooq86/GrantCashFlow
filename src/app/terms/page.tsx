@@ -1,5 +1,4 @@
-import { BusinessDetails } from "@/components/business-details";
-import { LegalLinks } from "@/components/legal-links";
+import { SiteFooter } from "@/components/site-footer";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sparkles } from "lucide-react";
@@ -252,7 +251,7 @@ export default async function TermsPage() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t px-4 py-10"><LegalLinks /><div className="mx-auto mt-8 max-w-3xl"><BusinessDetails /></div></footer>
+      <SiteFooter />
     </div>
   );
 }
