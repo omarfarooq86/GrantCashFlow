@@ -26,11 +26,21 @@ import { prisma } from "@/lib/db";
  * subscription itself (`Subscription.current_period_end` no longer exists in
  * this API version). A subscription can hold several items, so take the
  * furthest-out one.
+ *
+ * Event destination payloads are shaped by the API version configured on the
+ * destination, which an operator picks in the dashboard and may not match the
+ * version this app pins. Older versions put the period on the subscription, so
+ * tolerate both shapes rather than silently reading `null`.
  */
 function periodEndFrom(subscription: Stripe.Subscription): Date | null {
   const ends = (subscription.items?.data ?? [])
     .map((item) => item.current_period_end)
     .filter((end): end is number => typeof end === "number");
+
+  const topLevel = (subscription as unknown as { current_period_end?: number })
+    .current_period_end;
+  if (typeof topLevel === "number") ends.push(topLevel);
+
   if (ends.length === 0) return null;
   return new Date(Math.max(...ends) * 1000);
 }
