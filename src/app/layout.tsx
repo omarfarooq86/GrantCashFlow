@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Outfit } from "next/font/google";
 import { QueryProvider } from "@/components/providers/query-provider";
 import { AuthProvider } from "@/components/providers/auth-provider";
-import { PaddleProvider } from "@/components/providers/paddle-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@vercel/analytics/next";
 import { OrganizationSchema, SoftwareAppSchema, WebSiteSchema } from "@/components/seo/schema";
@@ -86,11 +85,9 @@ export default function RootLayout({
         <WebSiteSchema />
         <AuthProvider>
           <QueryProvider>
-          <PaddleProvider>
             {children}
             <Toaster position="top-center" richColors closeButton />
             <Analytics />
-          </PaddleProvider>
           </QueryProvider>
         </AuthProvider>
       </body>

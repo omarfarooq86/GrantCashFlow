@@ -5,50 +5,53 @@ export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   typescript: true,
 });
 
-// Simplified pricing: 2 tiers
-export const PLANS = {
-  free: {
-    name: "Free Trial",
-    priceId: null,
-    amount: 0,
-    activeGrants: 2,
-    aiDraftsPerMonth: 5,
-    features: [
-      "AI proposal writer (5 drafts/mo)",
-      "Basic grant search",
-      "Deadline calendar",
-      "Document storage (5 docs)",
-    ],
-  },
-  monthly: {
-    name: "Monthly",
-    priceId: process.env.STRIPE_MONTHLY_PRICE_ID!,
-    amount: 18,
-    activeGrants: -1,
-    aiDraftsPerMonth: -1,
-    features: [
-      "Unlimited AI proposal drafts",
-      "Advanced grant matching",
-      "Deadline calendar + email reminders",
-      "Unlimited document storage",
-      "AI proposal scoring",
-      "Budget builder",
-      "Team collaboration",
-      "Export to PDF",
-      "Email support",
-    ],
-  },
-  yearly: {
-    name: "Yearly",
-    priceId: process.env.STRIPE_YEARLY_PRICE_ID!,
-    amount: 12,
-    activeGrants: -1,
-    aiDraftsPerMonth: -1,
-    features: [
-      "Everything in Monthly",
-      "Save 33% ($144/year vs $216)",
-      "Priority support",
-      "Early access to new features",
-    ],
-  },
-} as const;
+/**
+ * Whether we're pointed at Stripe test mode.
+ *
+ * Derived from the key itself rather than a separate env var, so the mode can
+ * never disagree with the credentials being used. Going live is a pure key
+ * swap: replace sk_test_... with sk_live_... and this flips automatically.
+ */
+export function isStripeTestMode(): boolean {
+  return (process.env.STRIPE_SECRET_KEY ?? "").startsWith("sk_test_");
+}
+
+export type PlanTier = "monthly" | "yearly";
+
+/**
+ * Map a Stripe price ID back to our plan tier. Price IDs are read server-side
+ * only — the client never needs them now that checkout sessions are created
+ * on the server.
+ */
+export function stripePriceIdToPlanTier(priceId?: string | null): PlanTier | null {
+  if (!priceId) return null;
+  if (priceId === process.env.STRIPE_MONTHLY_PRICE_ID) return "monthly";
+  if (priceId === process.env.STRIPE_YEARLY_PRICE_ID) return "yearly";
+  return null;
+}
+
+/**
+ * Resolve the configured Stripe price ID for a tier, or null when unset.
+ * Returning null lets callers fail closed with a clear error instead of
+ * sending an empty price to Stripe.
+ */
+export function planTierToPriceId(tier: PlanTier): string | null {
+  const priceId =
+    tier === "monthly"
+      ? process.env.STRIPE_MONTHLY_PRICE_ID
+      : process.env.STRIPE_YEARLY_PRICE_ID;
+  return priceId || null;
+}
+
+/**
+ * Subscription statuses that grant paid access.
+ *
+ * "past_due" keeps access so a single failed payment doesn't lock a paying
+ * customer out mid-period; "paused" keeps access because the period is
+ * already paid for.
+ */
+const GRANTING_STATUSES = ["active", "trialing", "past_due", "paused"];
+
+export function hasPaidAccess(status: string): boolean {
+  return GRANTING_STATUSES.includes(status);
+}

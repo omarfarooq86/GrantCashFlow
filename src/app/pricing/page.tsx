@@ -7,7 +7,7 @@ import { PricingClient } from "./pricing-client";
 export const metadata = {
   title: "Pricing — GrantCashFlow",
   alternates: { canonical: "/pricing" },
-  description: "Simple pricing for AI-powered grant writing. 14-day free trial on all plans.",
+  description: "Simple pricing for AI-powered grant writing. 14-day free trial, no card required.",
 };
 
 export default async function PricingPage() {
@@ -21,7 +21,7 @@ export default async function PricingPage() {
         <h1 className="mt-4 font-heading text-4xl font-bold tracking-tight sm:text-5xl">
           Simple, transparent pricing
         </h1>
-        <p className="mt-4 text-lg text-foreground/70">14-day free trial on all plans. Cancel anytime.</p>
+        <p className="mt-4 text-lg text-foreground/70">Try it free for 14 days — no card required. Subscribe when you're ready.</p>
       </div>
 
       <PricingClient />

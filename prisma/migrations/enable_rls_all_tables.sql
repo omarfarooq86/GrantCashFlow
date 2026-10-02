@@ -16,8 +16,7 @@ ALTER TABLE public."SavedGrant" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public."Proposal" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public."GrantOutcome" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public."Collaborator" ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public."Customer" ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public."PaddleSubscription" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public."StripeEvent" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public."Subscription" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public."Usage" ENABLE ROW LEVEL SECURITY;
 
@@ -178,13 +177,10 @@ CREATE POLICY "Org members can manage collaborators" ON public."Collaborator"
   );
 
 -- ================================================
--- Customer / PaddleSubscription / Subscription / Usage — service only
+-- StripeEvent / Subscription / Usage — service only
 -- ================================================
 
-CREATE POLICY "Service can manage customers" ON public."Customer"
-  FOR ALL TO service_role USING (true) WITH CHECK (true);
-
-CREATE POLICY "Service can manage paddle subs" ON public."PaddleSubscription"
+CREATE POLICY "Service can manage stripe events" ON public."StripeEvent"
   FOR ALL TO service_role USING (true) WITH CHECK (true);
 
 CREATE POLICY "Org members can see own subscription" ON public."Subscription"
@@ -205,8 +201,7 @@ CREATE POLICY "Org members can see own usage" ON public."Usage"
 -- "Anyone can read grants" above) — we only strip writes.
 -- ================================================
 
-REVOKE ALL ON public."Customer" FROM anon, authenticated;
-REVOKE ALL ON public."PaddleSubscription" FROM anon, authenticated;
+REVOKE ALL ON public."StripeEvent" FROM anon, authenticated;
 REVOKE ALL ON public."VerificationToken" FROM anon, authenticated;
 REVOKE INSERT, UPDATE, DELETE ON public."Grant" FROM anon, authenticated;
 

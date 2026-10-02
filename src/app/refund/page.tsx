@@ -94,7 +94,7 @@ export default async function RefundPage() {
 
           <section>
             <h2 className="text-lg font-semibold text-zinc-900">7. Your statutory rights</h2>
-            <p className="mt-3">This policy does not limit mandatory rights under applicable consumer law, including any applicable withdrawal rights. If your order is processed by 2Checkout, its applicable shopper terms and refund policy also apply to that order; nothing here restricts rights it provides. You can contact the payment provider named on your receipt directly for order assistance.</p>
+            <p className="mt-3">This policy does not limit mandatory rights under applicable consumer law, including any applicable withdrawal rights. Nothing here restricts rights provided by Stripe&apos;s applicable shopper terms, and Stripe is the payment provider named on your receipt. You can contact the payment provider named on your receipt directly for order assistance.</p>
           </section>
           <section>
             <h2 className="text-lg font-semibold text-zinc-900">8. Contact</h2>

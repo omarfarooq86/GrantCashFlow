@@ -2,16 +2,17 @@ export interface Tier {
   name: "Monthly" | "Yearly";
   description: string;
   features: string[];
-  priceId: string;
   highlight?: boolean;
   discount?: string;
   savings?: string;
 }
 
+// Note: Stripe price IDs deliberately do not live here. Checkout sessions are
+// created server-side, so the browser never needs them.
 export const TIERS: Tier[] = [
   {
     name: "Monthly",
-    description: "Flexible, cancel anytime. 14-day free trial included.",
+    description: "Flexible, cancel anytime. Try it free for 14 days first — no card required.",
     features: [
       "100 AI proposal drafts per 30 days",
       "100 AI scores per 30 days",
@@ -21,11 +22,10 @@ export const TIERS: Tier[] = [
           "Export to PDF + DOCX",
       "Email support",
     ],
-    priceId: process.env.NEXT_PUBLIC_PADDLE_MONTHLY_PRICE_ID!,
   },
   {
     name: "Yearly",
-    description: "$144/year — 14-day free trial included.",
+    description: "$144/year billed annually. Try it free for 14 days first — no card required.",
     features: [
       "100 AI proposal drafts per 30 days",
       "100 AI scores per 30 days",
@@ -33,7 +33,6 @@ export const TIERS: Tier[] = [
       "Email support",
       "Annual billing",
     ],
-    priceId: process.env.NEXT_PUBLIC_PADDLE_YEARLY_PRICE_ID!,
     highlight: true,
     discount: "33%",
     savings: "72",

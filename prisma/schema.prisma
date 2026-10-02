@@ -160,39 +160,27 @@ model Proposal {
   outcomes       GrantOutcome[]
 }
 
-// ─── Paddle Customers ─────────────────────────────────────────
+// ─── Stripe webhook idempotency ────────────────────────────────
+//
+// Stripe retries webhooks until it gets a 2xx, and our routes run on
+// serverless instances that are recycled between requests, so an in-memory
+// dedupe set would forget everything on a cold start. Recording each handled
+// event id here is what actually makes redelivery a no-op.
 
-model Customer {
-  id         String        @id // ctm_01h... (Paddle customer ID)
-  email      String        @unique
-  createdAt  DateTime      @default(now())
-  updatedAt  DateTime      @updatedAt
-  subscriptions PaddleSubscription[]
+model StripeEvent {
+  id          String   @id // evt_... (Stripe event ID)
+  type        String
+  processedAt DateTime @default(now())
 }
 
-// ─── Paddle Subscriptions ──────────────────────────────────────
-
-model PaddleSubscription {
-  id                      String    @id // sub_01h... (Paddle subscription ID)
-  customerId              String
-  customer                Customer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
-  status                  String    // active, trialing, past_due, paused, canceled
-  priceId                 String
-  productId               String
-  scheduledChangeAction   String?   // cancel, pause — null means no pending change
-  scheduledChangeAt       DateTime?
-  createdAt               DateTime  @default(now())
-  updatedAt               DateTime  @updatedAt
-}
-
-// ─── Legacy Subscriptions (app-level plan tracking) ─────────────
+// ─── Subscriptions (app-level plan tracking) ───────────────────
 
 model Subscription {
   id                   String       @id @default(cuid())
   organizationId       String       @unique
   organization         Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  paddleCustomerId     String?      @unique
-  paddleSubscriptionId String?      @unique
+  stripeCustomerId     String?      @unique // cus_...
+  stripeSubscriptionId String?      @unique // sub_...
   planTier             String       @default("free") // free, monthly, yearly
   status               String       @default("active") // active, past_due, canceled, trialing
   trialEndsAt          DateTime?

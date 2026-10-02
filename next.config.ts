@@ -25,9 +25,12 @@ const nextConfig: NextConfig = {
   // Security & caching headers
   async headers() {
     return [
-      // Cache public marketing pages at CDN level
+      // Cache public marketing pages at CDN level.
+      // Nothing account-specific may appear in this list's *inclusions* — the
+      // negative lookahead must exclude every authenticated or payment route,
+      // or it would be served from cache to the wrong visitor.
       {
-        source: "/((?!dashboard|api|onboarding|welcome|register|login).*)",
+        source: "/((?!dashboard|api|onboarding|welcome|register|login|checkout).*)",
         headers: [
           {
             key: "Cache-Control",

@@ -164,7 +164,7 @@ export default async function PrivacyPage() {
 
           <section>
             <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">10. Payment information and international processing</h2>
-            <p className="mt-3">Payment details are entered into the payment provider&apos;s checkout. We receive account, order, subscription, and transaction references to deliver access and manage billing; our application does not store full card numbers or card security codes. Paddle currently powers the existing payment integration. Where an order uses 2Checkout (Verifone), its privacy notice applies to its processing of that order.</p>
+            <p className="mt-3">Payment details are entered into the payment provider&apos;s checkout. We receive account, order, subscription, and transaction references to deliver access and manage billing; our application does not store full card numbers or card security codes. Stripe powers our payment integration and processes payment data under its own privacy notice.</p>
             <p className="mt-3">Our business is registered in the United States and operates from Pakistan. Our service providers may process data in other countries. Where required, transfers must use applicable legal safeguards. Depending on your location, we process data to perform our service agreement, comply with legal obligations, support legitimate interests such as security, or act on consent where required. You may lodge a complaint with your local data protection authority.</p>
           </section>
           <section>

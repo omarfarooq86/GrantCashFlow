@@ -167,31 +167,27 @@ Stripe handles credit card payments and subscriptions.
 5. You're now in **Test Mode** — perfect for development (no real money)
 
 ### 4.2 Create Products & Prices
-You need to create 3 subscription plans.
+You need to create 2 subscription plans.
 
 1. In the Stripe dashboard, click **"More"** in the top bar, then **"Product catalog"**
 2. Click **"+ Add product"** (top right)
 3. Create each plan:
 
-**Plan 1 — Starter:**
-- Name: `Starter`
-- Description: `For solo founders — 5 active grants, 20 AI drafts/month`
-- Price: Click "Recurring" → Amount: `29` → Currency: USD → Interval: Monthly
+**Plan 1 — Monthly:**
+- Name: `GrantCashFlow Monthly`
+- Description: `Unlimited AI proposal drafts and grant matching`
+- Price: Click "Recurring" → Amount: `18` → Currency: USD → Interval: Monthly
 - Click "Add product"
 
-**Plan 2 — Professional:**
+**Plan 2 — Yearly:**
 - Click "Add product" again
-- Name: `Professional`
-- Description: `For small teams — unlimited drafts, advanced matching`
-- Price: Recurring → `79` USD monthly
+- Name: `GrantCashFlow Yearly`
+- Description: `Same as monthly, billed annually — save $72`
+- Price: Recurring → `144` USD yearly
 - Click "Add product"
 
-**Plan 3 — Organization:**
-- Click "Add product" again
-- Name: `Organization`
-- Description: `For growing nonprofits — multi-user, reporting, integrations`
-- Price: Recurring → `149` USD monthly
-- Click "Add product"
+Do **not** add a Stripe trial period. The 14-day trial is handled by the app
+itself and requires no card; subscribing charges immediately.
 
 ### 4.3 Get API Keys
 1. In the top right, click **"Developers"** (the `</>` icon)
@@ -205,9 +201,8 @@ You need to create 3 subscription plans.
 1. Go back to **"Product catalog"** (More → Product catalog)
 2. Click on each plan and note down the **API ID** (starts with `price_`)
    - It shows right under the price name
-   - Starter price ID: `price_XXXXXXXXXXXXX`
-   - Professional price ID: `price_XXXXXXXXXXXXX`
-   - Organization price ID: `price_XXXXXXXXXXXXX`
+   - Monthly price ID: `price_XXXXXXXXXXXXX`
+   - Yearly price ID: `price_XXXXXXXXXXXXX`
 
 ### 4.5 Set Up Webhook (for local testing)
 1. Install the Stripe CLI: Open a NEW terminal window and run:
@@ -234,12 +229,14 @@ Open `.env` and update:
 ```
 STRIPE_SECRET_KEY="sk_test_xxxxxxxxxxxxx"      ← your secret key
 STRIPE_WEBHOOK_SECRET="whsec_xxxxxxxxxxxxx"     ← from stripe listen
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY="pk_test_xxxxxxxxxxxxx"  ← your publishable key
-STRIPE_STARTER_PRICE_ID="price_xxxxxxxxxxxxx"   ← from product catalog
-STRIPE_PRO_PRICE_ID="price_xxxxxxxxxxxxx"       ← from product catalog
-STRIPE_ORG_PRICE_ID="price_xxxxxxxxxxxxx"       ← from product catalog
+STRIPE_MONTHLY_PRICE_ID="price_xxxxxxxxxxxxx"   ← from product catalog
+STRIPE_YEARLY_PRICE_ID="price_xxxxxxxxxxxxx"    ← from product catalog
 ```
 Save (Ctrl+S).
+
+No publishable key is needed: checkout is a server-created Stripe Checkout
+Session that redirects the browser to Stripe, so no card fields are rendered
+by this app.
 
 ✅ **Done!** Payments are set up. Customers can subscribe and you'll receive test payments.
 
@@ -324,10 +321,8 @@ AUTH_GOOGLE_SECRET="..."       (from Google Cloud)
 ANTHROPIC_API_KEY="sk-ant-..." (from Anthropic)
 STRIPE_SECRET_KEY="sk_test_..." (from Stripe)
 STRIPE_WEBHOOK_SECRET="whsec_..." (from Stripe CLI)
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY="pk_test_..." (from Stripe)
-STRIPE_STARTER_PRICE_ID="price_..."
-STRIPE_PRO_PRICE_ID="price_..."
-STRIPE_ORG_PRICE_ID="price_..."
+STRIPE_MONTHLY_PRICE_ID="price_..."
+STRIPE_YEARLY_PRICE_ID="price_..."
 RESEND_API_KEY="re_..."        (from Resend)
 ```
 
@@ -461,6 +456,11 @@ git push -u origin main
 
 **"npm run dev says port already in use"**
 → Run: `npx kill-port 3000` then try again.
+
+**"Stripe checkout not working"**
+→ Confirm `STRIPE_SECRET_KEY` starts with `sk_test_` while testing. The price IDs
+  and the webhook signing secret are **different** in live mode, so switching to
+  live means replacing all four Stripe values, not just the key.
 
 **"Module not found" errors**
 → Run: `npm install` then try again.
