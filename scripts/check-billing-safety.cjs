@@ -60,7 +60,8 @@ function handler(file, { session = null, organization = null, stripe: stripeOver
     "@/lib/auth": { auth: async () => session },
     "@/lib/db": { prisma },
     "@/lib/stripe": {
-      stripe,
+      // Routes call getStripe() lazily; hand back the same stub instance.
+      getStripe: () => stripe,
       // Mirror the real helpers closely enough to drive the routes.
       planTierToPriceId: (tier) => (env.STRIPE_MONTHLY_PRICE_ID || env.STRIPE_YEARLY_PRICE_ID ? (tier === "monthly" ? env.STRIPE_MONTHLY_PRICE_ID : env.STRIPE_YEARLY_PRICE_ID) ?? null : null),
       stripePriceIdToPlanTier: (priceId) => (priceId === env.STRIPE_MONTHLY_PRICE_ID ? "monthly" : priceId === env.STRIPE_YEARLY_PRICE_ID ? "yearly" : null),

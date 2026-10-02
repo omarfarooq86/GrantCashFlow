@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { stripe, planTierToPriceId, type PlanTier } from "@/lib/stripe";
+import { getStripe, planTierToPriceId, type PlanTier } from "@/lib/stripe";
 
 /**
  * Create a Stripe Checkout Session for the signed-in user's organization.
@@ -52,7 +52,7 @@ export async function POST(request: Request) {
 
     const existingCustomerId = org.subscription?.stripeCustomerId ?? null;
 
-    const checkoutSession = await stripe.checkout.sessions.create({
+    const checkoutSession = await getStripe().checkout.sessions.create({
       mode: "subscription",
       line_items: [{ price: priceId, quantity: 1 }],
       // Reuse the Stripe customer when we already have one so billing history

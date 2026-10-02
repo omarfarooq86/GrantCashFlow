@@ -1,9 +1,31 @@
 import Stripe from "stripe";
 
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: "2026-07-29.dahlia",
-  typescript: true,
-});
+let client: Stripe | null = null;
+
+/**
+ * Lazily construct the Stripe client.
+ *
+ * Deliberately NOT a module-scope `new Stripe(...)`. Next.js evaluates route
+ * modules while collecting page data during `next build`, and runtime secrets
+ * like STRIPE_SECRET_KEY are not present at build time — constructing eagerly
+ * failed the whole build with "Neither apiKey nor config.authenticator
+ * provided". Building should not require runtime credentials; constructing on
+ * first use makes that failure happen at request time, where it belongs and
+ * where it is recoverable.
+ */
+export function getStripe(): Stripe {
+  if (!client) {
+    const key = process.env.STRIPE_SECRET_KEY;
+    if (!key) {
+      throw new Error("STRIPE_SECRET_KEY is not set");
+    }
+    client = new Stripe(key, {
+      apiVersion: "2026-07-29.dahlia",
+      typescript: true,
+    });
+  }
+  return client;
+}
 
 /**
  * Whether we're pointed at Stripe test mode.

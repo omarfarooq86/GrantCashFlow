@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
-import { stripe, stripePriceIdToPlanTier } from "@/lib/stripe";
+import { getStripe, stripePriceIdToPlanTier } from "@/lib/stripe";
 import { prisma } from "@/lib/db";
 
 /**
@@ -114,7 +114,7 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
   let planTier: string | null = null;
   let periodEnd: Date | null = null;
   if (subscriptionId) {
-    const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+    const subscription = await getStripe().subscriptions.retrieve(subscriptionId);
     planTier = stripePriceIdToPlanTier(subscription.items?.data?.[0]?.price?.id);
     periodEnd = periodEndFrom(subscription);
   }
@@ -181,7 +181,7 @@ export async function POST(request: Request) {
 
   let event: Stripe.Event;
   try {
-    event = stripe.webhooks.constructEvent(rawBody, signature, secret);
+    event = getStripe().webhooks.constructEvent(rawBody, signature, secret);
   } catch (error) {
     console.error("Stripe webhook signature verification failed:", error);
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
